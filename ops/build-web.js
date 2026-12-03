@@ -9,7 +9,7 @@ const re=/<script(?![^>]*application\/json)(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/scr
 const reg=`\n// registro del service worker: caché para conexiones lentas y para instalar la app\nif("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&!/claude\\.ai|claudeusercontent/.test(location.hostname)){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}\n`;
 fs.writeFileSync(path.join(out,'app.js'),best[1].trim()+'\n'+reg);html=html.slice(0,best.index)+'<script src="app.js"></script>'+html.slice(best.index+best[0].length);
 // 3) cabecera: manifiesto, color e ícono
-const head=`<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#3B1A8C">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">\n<meta name="description" content="xGol+: proyecciones estadísticas, variable de mayor probabilidad, marcadores en vivo y aprendizajes que mejoran con cada partido.">`;
+const head=`<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#3B1A8C">\n<link rel="icon" href="icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="icon-192.png">`;
 html=html.replace('</head>',head+'\n</head>');fs.writeFileSync(path.join(out,'index.html'),html);
 // 3b) archivos fijos (presentación e imágenes) desde ops/static
 const cp=(a,b)=>{for(const x of fs.readdirSync(a)){const s=path.join(a,x),d=path.join(b,x);if(fs.statSync(s).isDirectory()){fs.mkdirSync(d,{recursive:true});cp(s,d)}else fs.copyFileSync(s,d)}};if(fs.existsSync(path.join(__dirname,"static")))cp(path.join(__dirname,"static"),out);

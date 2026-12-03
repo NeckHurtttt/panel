@@ -37,4 +37,17 @@ function iconoPNG(S){const{P,k,tx,ty}=iconoGeo(),f=S/512,bg=hex(C.violeta),px=Bu
  const crcT=[];for(let n=0;n<256;n++){let c=n;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;crcT[n]=c>>>0}const crc=b=>{let c=0xffffffff;for(const v of b)c=crcT[(c^v)&255]^(c>>>8);return(c^0xffffffff)>>>0};
  const ch=(t,d)=>{const l=Buffer.alloc(4);l.writeUInt32BE(d.length);const td=Buffer.concat([Buffer.from(t),d]),c=Buffer.alloc(4);c.writeUInt32BE(crc(td));return Buffer.concat([l,td,c])};
  const ih=Buffer.alloc(13);ih.writeUInt32BE(S,0);ih.writeUInt32BE(S,4);ih[8]=8;ih[9]=6;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch('IHDR',ih),ch('IDAT',zlib.deflateSync(px)),ch('IEND',Buffer.alloc(0))])}
-module.exports={C,logoSVG,iconoSVG,iconoPNG};
+
+// imagen para compartir el enlace (vista previa en WhatsApp y redes): 1200x630, logo grande y franja lima
+function ogPNG(){const W2=1200,H2=630,{P,w,h}=glifos({todo:true}),k=2.6,tx=(W2-w*k)/2,ty=(H2-h*k)/2-30;
+ return rasterPNG(W2,H2,0,[{P,k,tx,ty},{P:[{c:"lima",l:[0,0,260/2.6*1,0]}],k:2.6,tx:(W2-260)/2,ty:ty+h*k+70}])}
+function rasterPNG(W2,H2,rr,capas){const bg=hex(C.violeta),px=Buffer.alloc(H2*(W2*4+1)),N=3;
+ for(let y=0;y<H2;y++){px[y*(W2*4+1)]=0;for(let x=0;x<W2;x++){let a=0,rgb=[0,0,0];
+  for(let sy=0;sy<N;sy++)for(let sx=0;sx<N;sx++){const X=x+(sx+.5)/N,Y=y+(sy+.5)/N;if(rr){const qx=Math.min(Math.max(X,rr),W2-rr),qy=Math.min(Math.max(Y,rr),H2-rr);if((X-qx)**2+(Y-qy)**2>rr*rr)continue}
+   let col=bg;for(const L of capas){const gx=(X-L.tx)/L.k,gy=(Y-L.ty)/L.k;let hit=false;for(const p of L.P)if(dentro(p,gx,gy)){col=hex(C[p.c]);hit=true;break}if(hit)break}a++;rgb=rgb.map((v,i)=>v+col[i])}
+  const o=y*(W2*4+1)+1+x*4;if(a){px[o]=Math.round(rgb[0]/a);px[o+1]=Math.round(rgb[1]/a);px[o+2]=Math.round(rgb[2]/a)}px[o+3]=Math.round(255*a/(N*N))}}
+ return png(W2,H2,px)}
+function png(W2,H2,px){const crcT=[];for(let n=0;n<256;n++){let c=n;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;crcT[n]=c>>>0}const crc=b=>{let c=0xffffffff;for(const v of b)c=crcT[(c^v)&255]^(c>>>8);return(c^0xffffffff)>>>0};
+ const ch=(t,d)=>{const l=Buffer.alloc(4);l.writeUInt32BE(d.length);const td=Buffer.concat([Buffer.from(t),d]),c=Buffer.alloc(4);c.writeUInt32BE(crc(td));return Buffer.concat([l,td,c])};
+ const ih=Buffer.alloc(13);ih.writeUInt32BE(W2,0);ih.writeUInt32BE(H2,4);ih[8]=8;ih[9]=6;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch("IHDR",ih),ch("IDAT",zlib.deflateSync(px)),ch("IEND",Buffer.alloc(0))])}
+module.exports={C,logoSVG,iconoSVG,iconoPNG,ogPNG};

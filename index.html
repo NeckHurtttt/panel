@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xGol+ · Proyecciones de fútbol</title>
+<meta name="description" content="Lo más probable de cada partido antes de que empiece: probabilidades, marcadores probables y estadísticas esperadas, con historial público. Gratis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="xGol+">
+<meta property="og:title" content="xGol+ · Lo más probable de cada partido">
+<meta property="og:description" content="Probabilidades, marcadores probables y estadísticas esperadas de las principales ligas, con historial público de efectividad. Gratis y sin registrarte.">
+<meta property="og:image" content="https://rodrigocamach0.github.io/panel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rodrigocamach0.github.io/panel/">
+<meta property="og:locale" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -652,6 +663,37 @@ body{padding-bottom:64px}
 .hero .hzx{position:absolute;top:6px;right:8px;background:none;border:0;color:#ddd3f7;font-size:24px;line-height:1;cursor:pointer;padding:6px 10px;border-radius:8px}
 .hero .hzx:hover{color:#fff;background:rgba(255,255,255,.08)}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:18px 16px;gap:14px}.hero .hzst{gap:18px;margin-top:14px}.hero .hzsub{font-size:15px;margin-bottom:12px}.hero .hzcta{gap:8px}.hero .hzb1{flex:1 1 100%;text-align:center}.hero .hzb2{flex:1 1 0;text-align:center;font-size:14px;padding:9px 8px}.hero .hzst b{font-size:26px}}
+.shr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.shr .shl{font-size:13px;color:var(--mute);margin-right:2px}
+.shr button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.shr button:hover{border-color:var(--acc)}
+.shr button.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.shr svg{width:16px;height:16px;fill:currentColor}
+.shtoast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1F0D52;color:#fff;border:1px solid var(--lima);padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;box-shadow:var(--sh2)}
+.ftr{background:#1F0D52;color:#ddd3f7;padding:32px 0 96px;margin-top:24px}
+.ftr .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;align-items:start}
+.ftr p{margin:8px 0;font-size:14px;line-height:1.5}
+.ftr nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.ftr nav a{color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.ftr nav a:hover{color:var(--lima)}
+.ftr .fl{line-height:0;margin-bottom:6px}.ftr .fl svg{height:30px;width:auto}
+.ftr .fm{font-size:12px;color:#b3a6db}
+.hzinst{background:transparent;color:var(--lima);border:1.5px dashed var(--lima);border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.hzinst[hidden]{display:none}
+@media (pointer:coarse){.chip,.rbtn,.fxt button,.tbtn,.shr button{min-height:44px}}
+@media (max-width:760px){
+ .filters[role=group]{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px}
+ .filters[role=group]>.sep{display:none}
+ #days,#comps{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin:0 calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
+ #days::-webkit-scrollbar,#comps::-webkit-scrollbar{display:none}
+ #days>*,#comps>*{flex:0 0 auto}
+ .frow{flex-wrap:wrap}.frow .search{flex:1 1 160px;min-width:0}
+ .hd{margin-bottom:12px;align-items:center}
+ .fresh{font-size:12px;text-align:left;flex:1 1 100%}
+ #nextrun,#chk{display:none}
+ .fresh .chk{justify-content:flex-start}
+ .ftr .wrap{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -668,7 +710,7 @@ body{padding-bottom:64px}
 <span class="hzeb">Proyecciones de fútbol con datos</span>
 <h2>Lo más probable de cada partido, <em>antes de que empiece</em>.</h2>
 <p class="hzsub">Probabilidades, marcadores probables y estadísticas esperadas de las principales ligas de América y Europa, con un historial público que muestra cuántas veces se cumplió. Gratis y sin registrarte.</p>
-<div class="hzcta"><button type="button" class="hzb1" id="herogo">Ver los partidos de hoy</button><a class="hzb2" href="https://rodrigocamach0.github.io/panel/presentacion.html" target="_blank" rel="noopener">Cómo funciona</a><a class="hzb2" href="https://rodrigocamach0.github.io/panel/efectividad.html" target="_blank" rel="noopener">Ver la efectividad</a></div>
+<div class="hzcta"><button type="button" class="hzb1" id="herogo">Ver los partidos de hoy</button><a class="hzb2" href="https://rodrigocamach0.github.io/panel/presentacion.html" target="_blank" rel="noopener">Cómo funciona</a><a class="hzb2" href="https://rodrigocamach0.github.io/panel/efectividad.html" target="_blank" rel="noopener">Ver la efectividad</a><button type="button" class="hzinst" data-inst hidden>Instalar la app</button></div>
 <div class="hzst"><span><b id="hsn">–</b>partidos hoy</span><span><b id="hsl">–</b>en juego ahora</span><span><b id="hsc">–</b>ligas y copas</span></div>
 </div>
 <div class="hzs"><button type="button" class="hzpk" id="heropk" hidden><span class="pl" id="hpl0">El más claro de hoy</span><span class="pm" id="hpm"></span><span class="pt" id="hpt"></span><span class="pv"><b id="hpp"></b><span id="hpl"></span></span><span class="pg">Tocá para ver el análisis completo. Análisis estadístico, sin garantía de resultados.</span></button></div>
@@ -683,9 +725,9 @@ body{padding-bottom:64px}
 <span class="sep"></span>
 <div class="filters" id="comps"></div>
 <span class="sep"></span>
-<button class="chip" id="favf" type="button" aria-pressed="false">Mis equipos</button>
+<div class="filters frow"><button class="chip" id="favf" type="button" aria-pressed="false">Mis equipos</button>
 <button class="chip" id="gapf" type="button" aria-pressed="false" title="Partidos con una diferencia de nivel marcada entre los equipos">Con desnivel</button>
-<input class="search" id="q" type="search" placeholder="Buscar equipo" aria-label="Buscar equipo">
+<input class="search" id="q" type="search" placeholder="Buscar equipo" aria-label="Buscar equipo"></div>
 </div>
 </div>
 </header>
@@ -2036,6 +2078,58 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
  if(t.id==="herogo"){const f=$("fx");if(f)(f.closest("section")||f).scrollIntoView({behavior:"smooth",block:"start"});return}
  const c=[...document.querySelectorAll(".dcard")].find(x=>x.dataset.goto===t.dataset.go);if(c)c.click()});
 {const R1=render;render=function(){const r=R1.apply(this,arguments);try{heroUp()}catch(e){}return r}}
+/* compartir partidos */
+const SHU="https://rodrigocamach0.github.io/panel/";
+const shLink=k=>SHU+"#p="+encodeURIComponent(k);
+function shToast(t){let e=document.querySelector(".shtoast");if(!e){e=document.createElement("div");e.className="shtoast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;clearTimeout(e._t);e.hidden=false;e._t=setTimeout(()=>{e.hidden=true},2600)}
+function shInfo(a){const k=a.dataset.k,m=(data&&data.matches||[]).find(x=>mk(x)===k);if(!m)return null;const P=[...a.querySelectorAll(".exp>span:not(.sc):not(.mpx)")].slice(0,3).map(s=>({p:(s.querySelector("b")||{}).textContent||"",l:[...s.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()}));
+ const sc=a.querySelector(".exp .sc b"),mx=a.querySelector(".exp .mpx");const top=mx?{p:(mx.querySelector("b")||{}).textContent||"",l:[...mx.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()}:null;
+ return{k,m,P,sc:sc?sc.textContent.replace(/\s+o\s+/," o "):"",top}}
+function shText(I){const m=I.m;let t="⚽ "+m.home+" vs "+m.away+"\n"+m.comp+" · "+(typeof dayShort==="function"?dayShort(m.date):m.date)+" "+(m.time||"")+" (hora de Bolivia)\n";
+ if(I.P.length===3)t+=I.P.map(x=>x.l+" "+x.p).join(" · ")+"\n";if(I.top&&I.top.l)t+="Lo más probable: "+I.top.l+" ("+I.top.p+")\n";if(I.sc)t+="Marcadores probables: "+I.sc+"\n";
+ return t+"\nAnálisis completo en xGol+: "+shLink(I.k)}
+const SHG=[["t",8,48,48,92],["t",48,48,8,92],["a",116,50,42,0,320],["l",124,50,158,50],["c",204,70,22],["l",252,8,252,92],["l",276,24,308,24],["l",292,8,292,40]];
+function shLogo(x,X,Y,k){x.save();x.translate(X,Y);x.scale(k,k);x.lineWidth=16;x.lineCap="round";x.lineJoin="round";for(const g of SHG){x.strokeStyle=g[0]==="t"?"#F4F8F5":"#C6FF3D";x.beginPath();
+ if(g[0]==="a"){x.arc(g[1],g[2],g[3],g[4]*Math.PI/180,g[5]*Math.PI/180)}else if(g[0]==="c"){x.arc(g[1],g[2],g[3],0,2*Math.PI)}else{x.moveTo(g[1],g[2]);x.lineTo(g[3],g[4])}x.stroke()}x.restore()}
+function shWrap(x,t,X,Y,w,lh,max){const ws=t.split(" ");let line="",n=0;for(const w0 of ws){const tt=line?line+" "+w0:w0;if(x.measureText(tt).width>w&&line){x.fillText(line,X,Y+n*lh);n++;line=w0;if(n>=max-1)break}else line=tt}x.fillText(line,X,Y+n*lh);return n+1}
+async function shImage(I){const S=1080,c=document.createElement("canvas");c.width=S;c.height=S;const x=c.getContext("2d");try{await document.fonts.load('800 60px "Barlow Condensed"');await document.fonts.load('600 30px Barlow')}catch(e){}
+ const FC='"Barlow Condensed",sans-serif',FB='Barlow,system-ui,sans-serif',m=I.m;
+ x.fillStyle="#3B1A8C";x.fillRect(0,0,S,S);x.fillStyle="rgba(255,255,255,.035)";for(let i=0;i<S;i+=180)x.fillRect(i+90,0,90,S);
+ shLogo(x,72,64,.62);x.fillStyle="#ddd3f7";x.font="600 30px "+FB;x.textAlign="right";x.fillText(m.comp,S-72,100);x.fillText((typeof dayShort==="function"?dayShort(m.date):m.date)+" · "+(m.time||"")+" (BOT)",S-72,140);x.textAlign="left";
+ x.fillStyle="#fff";x.font="800 84px "+FC;let y=280;y+=(shWrap(x,m.home,72,y,S-144,86,2)-1)*86;x.fillStyle="#C6FF3D";x.font="700 44px "+FC;x.fillText("vs",72,y+62);x.fillStyle="#fff";x.font="800 84px "+FC;y+=150;y+=(shWrap(x,m.away,72,y,S-144,86,2)-1)*86;
+ y+=60;if(I.P.length===3){const bw=S-144,vals=I.P.map(p=>parseFloat(p.p)||0),tot=vals.reduce((a,b)=>a+b,0)||1,cols=["#C6FF3D","#8f7bd6","#F4F8F5"];let bx=72;
+  vals.forEach((v,i)=>{const w=bw*v/tot;x.fillStyle=cols[i];x.beginPath();x.roundRect?x.roundRect(bx,y,Math.max(w-6,4),26,8):x.rect(bx,y,Math.max(w-6,4),26);x.fill();bx+=w});
+  y+=72;const cw=(S-144)/3;I.P.forEach((p,i)=>{x.fillStyle=cols[i];x.font="800 64px "+FC;x.fillText(p.p,72+i*cw,y);x.fillStyle="#ddd3f7";x.font="500 28px "+FB;shWrap(x,p.l,72+i*cw,y+40,cw-20,32,2)});y+=120}
+ if(I.top&&I.top.l){x.fillStyle="#1F0D52";x.beginPath();x.roundRect?x.roundRect(72,y,S-144,150,24):x.rect(72,y,S-144,150);x.fill();x.strokeStyle="#C6FF3D";x.lineWidth=3;x.stroke();
+  x.fillStyle="#C6FF3D";x.font="700 26px "+FB;x.fillText("LO MÁS PROBABLE",104,y+46);x.font="800 76px "+FC;x.fillText(I.top.p,104,y+124);const pw=x.measureText(I.top.p).width;x.fillStyle="#fff";x.font="700 40px "+FC;shWrap(x,I.top.l,124+pw,y+96,S-144-pw-80,42,2)}
+ x.fillStyle="#C6FF3D";x.font="700 30px "+FB;x.fillText("rodrigocamach0.github.io/panel",72,S-92);x.fillStyle="#b3a6db";x.font="500 24px "+FB;x.fillText("Análisis estadístico, sin garantía de resultados.",72,S-52);
+ return await new Promise(r=>c.toBlob(r,"image/png"))}
+async function shDo(kind,a){const I=shInfo(a);if(!I){shToast("No se pudo leer este partido.");return}try{anEv("compartir: "+kind)}catch(e){}
+ if(kind==="wa"){window.open("https://wa.me/?text="+encodeURIComponent(shText(I)),"_blank","noopener");return}
+ if(kind==="link"){const u=shLink(I.k);try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({title:I.m.home+" vs "+I.m.away+" · xGol+",text:I.m.home+" vs "+I.m.away+": lo más probable en xGol+",url:u});return}await navigator.clipboard.writeText(u);shToast("Enlace copiado.")}catch(e){if(e&&e.name==="AbortError")return;prompt("Copiá el enlace:",u)}return}
+ if(kind==="img"){shToast("Armando la imagen…");const b=await shImage(I);if(!b){shToast("No se pudo armar la imagen.");return}const name=("xgol-"+I.m.home+"-"+I.m.away).toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-")+".png",f=new File([b],name,{type:"image/png"});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:I.m.home+" vs "+I.m.away,text:shText(I)});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);shToast("Imagen descargada: subila a tus historias o mandala por WhatsApp.")}}
+const SHI={wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg>',img:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v9.6l3.5-3.5 3 3 4-4.6L19 14V6H5zm3 1.5A1.5 1.5 0 1 1 8 10.5 1.5 1.5 0 0 1 8 7.5z"/></svg>',link:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 0 1 4.2 4.2l-2 2a1 1 0 1 1-1.4-1.4l2-2a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 0 1-4.2-4.2l2-2a1 1 0 0 1 1.4 1.4l-2 2a1 1 0 0 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0z"/></svg>'};
+function shAdd(){document.querySelectorAll("#fx article.m[data-k] .ex2").forEach(e=>{if(e.querySelector(".shr")||!e.querySelector(".exp"))return;const d=document.createElement("div");d.className="shr";
+ d.innerHTML='<span class="shl">Compartir:</span><button type="button" class="wa" data-shr="wa">'+SHI.wa+'WhatsApp</button><button type="button" data-shr="img">'+SHI.img+'Imagen</button><button type="button" data-shr="link">'+SHI.link+'Enlace</button>';e.appendChild(d)})}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-shr]");if(!t)return;const a=t.closest("article.m[data-k]");if(a)shDo(t.dataset.shr,a)});
+{const fx=$("fx");if(fx&&"MutationObserver" in window){let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{shAdd()}catch(e){}})}).observe(fx,{childList:true,subtree:true})}}
+/* enlace directo a un partido (#p=fecha|local|visitante) */
+let SHDL=(()=>{const m=location.hash.match(/^#p=(.+)$/);return m?decodeURIComponent(m[1]):null})();
+function shDeep(){if(!SHDL||!data)return;const k=SHDL;if(!(data.matches||[]).some(x=>mk(x)===k)){SHDL=null;return}SHDL=null;setTimeout(()=>{const b=document.createElement("button");b.hidden=true;b.dataset.goto=k;document.body.appendChild(b);b.click();b.remove()},300)}
+addEventListener("hashchange",()=>{const m=location.hash.match(/^#p=(.+)$/);if(m){SHDL=decodeURIComponent(m[1]);shDeep()}});
+{const R2=render;render=function(){const r=R2.apply(this,arguments);try{shDeep()}catch(e){}return r}}
+/* instalar la app */
+let INSP=null;const insShow=v=>document.querySelectorAll("[data-inst]").forEach(b=>b.hidden=!v);
+const insIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);const insStd=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSP=e;if(!insStd)insShow(true)});
+addEventListener("appinstalled",()=>{INSP=null;insShow(false);try{anEv("app instalada")}catch(e){}});
+if(insIOS&&!insStd&&!/claude\.ai|claudeusercontent/.test(location.hostname))insShow(true);
+document.addEventListener("click",async e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-inst]");if(!t)return;try{anEv("botón: instalar app")}catch(x){}
+ if(INSP){INSP.prompt();const r=await INSP.userChoice.catch(()=>null);INSP=null;if(r&&r.outcome==="accepted")insShow(false);return}
+ if(insIOS)shToast("En el iPhone: tocá Compartir y después «Agregar a inicio».")});
+
 
 function sbSave(){if(SBS)store.set(SBK,SBS);else localStorage.removeItem(SBK)}
 async function sbUser(at){const u=await sbReq("/auth/v1/user",{headers:{Authorization:"Bearer "+at}},false);return u}
@@ -2302,5 +2396,6 @@ const poll=setInterval(()=>{if(document.hidden||!data)return;const iv=+store.get
 const espnFirst=setInterval(()=>{if(data){clearInterval(espnFirst);altUI();discUI();if(altKey())altStatus();autoCycle(false)}},500);setInterval(()=>{if(data)freshness()},5000);
 }
 </script>
+<footer class="ftr" id="pie"><div class="wrap"><div><div class="fl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 340 120" height="30" width="108" role="img" aria-label="xGol+"><title>xGol+</title><g stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="48" x2="48" y2="92" stroke="#F4F8F5"/><line x1="48" y1="48" x2="8" y2="92" stroke="#F4F8F5"/><path d="M158.0 50.0A42 42 0 1 1 148.2 23.0" fill="none" stroke="#C6FF3D"/><line x1="124" y1="50" x2="158" y2="50" stroke="#C6FF3D"/><circle cx="204" cy="70" r="22" fill="none" stroke="#C6FF3D"/><line x1="252" y1="8" x2="252" y2="92" stroke="#C6FF3D"/><line x1="276" y1="24" x2="308" y2="24" stroke="#C6FF3D"/><line x1="292" y1="8" x2="292" y2="40" stroke="#C6FF3D"/></g></svg></div><p>Lo más probable de cada partido, antes de que empiece. Probabilidades calculadas con datos deportivos públicos y un historial público de cómo resultaron.</p><p class="fm">Análisis estadístico, sin garantía de resultados. No es un servicio de apuestas.</p></div><div><nav aria-label="Enlaces del pie"><a href="https://rodrigocamach0.github.io/panel/presentacion.html" target="_blank" rel="noopener">Cómo funciona</a><a href="https://rodrigocamach0.github.io/panel/efectividad.html" target="_blank" rel="noopener">Efectividad</a><a href="#" data-ct>Escribinos</a><a href="mailto:xgolplus.soporte@gmail.com">Correo</a><a href="https://rodrigocamach0.github.io/panel/privacidad.html" target="_blank" rel="noopener">Privacidad</a><a href="https://rodrigocamach0.github.io/panel/terminos.html" target="_blank" rel="noopener">Términos</a></nav><p><button type="button" class="hzinst" data-inst hidden>Instalar la app</button></p><p class="fm">© 2026 xGol+ · Datos de ESPN, FotMob y Open-Meteo.</p></div></div></footer>
 </body>
 </html>
