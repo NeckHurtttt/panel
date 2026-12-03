@@ -51,3 +51,16 @@ create policy "sumar visitas" on public.visitas for insert to anon, authenticate
 
 revoke all on public.visitas from anon, authenticated;
 grant insert (seccion, disp, cuenta) on public.visitas to anon, authenticated;
+
+-- tope para que nadie llene la tabla a propósito: como máximo 3000 visitas por hora en total
+create or replace function public.visitas_control() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.visitas where creado > now() - interval '1 hour') >= 3000 then
+    return null;  -- se descarta en silencio
+  end if;
+  new.creado := now();
+  return new;
+end $$;
+drop trigger if exists visitas_control on public.visitas;
+create trigger visitas_control before insert on public.visitas for each row execute function public.visitas_control();
+create index if not exists visitas_creado on public.visitas (creado);

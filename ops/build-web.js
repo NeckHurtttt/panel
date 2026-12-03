@@ -49,6 +49,9 @@ fs.writeFileSync(path.join(out,'_headers'),`/data.json
 `);
 try{const r=require('./seo-pages.js')(root,out);console.log('páginas para Google: '+r.partidos+' partidos, '+r.ligas+' ligas')}catch(e){console.log('páginas para Google: '+e.message)}
 try{require('./make-icons.js')}catch(e){console.log('íconos: '+e.message)}
+// 7b) dirección propia: con SITE_URL (p. ej. https://xgol.pages.dev/) se cambian los enlaces a rodrigocamach0.github.io/panel en toda la web
+const SITE=(process.env.SITE_URL||'').trim();if(SITE){const nu=SITE.replace(/\/?$/,'/'),host=nu.replace(/^https?:\/\//,'').replace(/\/$/,'');
+ const walk=d=>{for(const x of fs.readdirSync(d)){const f=path.join(d,x);if(fs.statSync(f).isDirectory())walk(f);else if(/\.(html|js|css|txt|xml|webmanifest|json)$/.test(x)&&x!=='data.json'){const t=fs.readFileSync(f,'utf8'),r=t.split('https://rodrigocamach0.github.io/panel/').join(nu).split('rodrigocamach0.github.io/panel').join(host);if(r!==t)fs.writeFileSync(f,r)}}};walk(out);console.log('dirección del sitio:',nu)}
 // 8) zip para subir a Netlify: con tar (separadores /), no con Compress-Archive de Windows, que usa \ y Netlify lo rechaza
 try{const zp=path.join(root,'panel-web.zip');if(fs.existsSync(zp))fs.unlinkSync(zp);require('child_process').execFileSync(process.platform==='win32'?'C:/Windows/System32/tar.exe':'tar',['-a','-c','-f',zp,...fs.readdirSync(out)],{cwd:out});console.log('panel-web.zip listo')}catch(e){console.log('No se pudo armar el zip: subí la carpeta web entera.')}
 console.log('web/ lista:',fs.readdirSync(out).join(', '));
