@@ -857,6 +857,27 @@ details.xan>:not(summary),.exq,.ex2.xan .exl,.ex2.xan .exr,.ex2.xan .exlg,.ex2.x
 #ajth{margin-top:8px}
 html.tverde{--pitch:light-dark(#0f5132,#0b3d26);--pitch2:light-dark(#0b4129,#082e1c);--acc:light-dark(#0f6b3e,#C6FF3D);--accbg:light-dark(#e6f4ec,#10261b);--accln:light-dark(#b9dcc8,#24503a);--soft:light-dark(#f1f8f4,#0f1c16);--line:light-dark(#d5e6dc,#21362b);--bg:light-dark(#ffffff,#0a120e);--card:light-dark(#ffffff,#101b15)}
 html.tverde .hero{border-color:rgba(198,255,61,.35)}
+.pch{margin:4px auto 12px;max-width:340px}
+.pch figcaption{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;margin:0 0 6px}
+.pch figcaption .pkh{order:2}
+.pkk{display:inline-flex;align-items:center;gap:6px}
+.pkk::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.pkk.pkh::before{background:var(--pkh)}.pkk.pka::before{background:var(--pka)}
+.pch svg{display:block;width:100%;height:auto}
+.pkf{fill:light-dark(#1e7a46,#14532f);stroke:none}
+.pkl *{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5}
+.pch text{font:600 10.5px Barlow,system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:2.5px}
+:root{--pkh:#C6FF3D;--pka:#7c5cff}
+#fx article.m:has(details.chat[open]){content-visibility:visible}
+@media (max-width:760px){
+ details.chat[open]{position:fixed;inset:0;z-index:1200;overflow:auto;overscroll-behavior:contain;background:var(--card);border:0;padding:0 0 env(safe-area-inset-bottom)}
+ details.chat[open]>summary{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding-top:max(12px,env(safe-area-inset-top))}
+ details.chat[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+ details.chat[open]>summary .sl::after{content:" · tocá aquí para cerrar"}
+ details.chat[open] .chlog{min-height:40vh}
+ html:has(details.chat[open]){overflow:hidden}
+ html:has(details.chat[open]) #mnav,html:has(details.chat[open]) #sbar,html:has(details.chat[open]) #upb{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1461,7 +1482,7 @@ const L=m.lineups||{},X=L.xi,S=luState(m);
 if(!X&&!L.read){if(done||live||kick(m)-Date.now()>24*3600e3)return"";return `<div class="mb"><div class="lu wait">Alineaciones: salen ~${esc(hhmm(kick(m)-3600e3))}. Al salir, aquí verás los once titulares y qué cambia en el pronóstico.</div></div>`}
 const C={clara:"Ventaja clara",leve:"Ventaja leve",incierta:"Incierto"};const conf=C[L.confidence]?L.confidence:"incierta";
 const u=X&&safeUrl(X.srcUrl);
-return `<div class="mb"><div class="lu"><h4>Alineaciones ${S?`<span class="lus ${S.cls}">${esc(S.t)}</span>`:""}</h4>${X?`<div class="xi2">${xiTeam(m.home,X.home,X.homeOk)}${xiTeam(m.away,X.away,X.awayOk)}</div>${done?"":xiImpact(m)}<p class="src">Fuente: ${u?`<a href="${esc(u)}">${esc(X.src||"FotMob")}</a>`:esc(X.src||"FotMob")}${X.updated?` · actualizado ${esc(ago(X.updated))}`:""}.</p>`:(L.home||L.away?`<div class="xi"><div><b>${esc(m.home)}</b><span>${esc(L.home)}</span></div><div><b>${esc(m.away)}</b><span>${esc(L.away)}</span></div></div>`:"")}${L.read?`<p>${esc(L.read)}</p><div class="lean">Llega mejor: ${esc(L.lean||"parejo")} <span class="conf ${conf}">${C[conf]}</span></div>`:""}</div></div>`;
+return `<div class="mb"><div class="lu"><h4>Alineaciones ${S?`<span class="lus ${S.cls}">${esc(S.t)}</span>`:""}</h4>${X?`${xiPitch(m,X)}<div class="xi2">${xiTeam(m.home,X.home,X.homeOk)}${xiTeam(m.away,X.away,X.awayOk)}</div>${done?"":xiImpact(m)}<p class="src">Fuente: ${u?`<a href="${esc(u)}">${esc(X.src||"FotMob")}</a>`:esc(X.src||"FotMob")}${X.updated?` · actualizado ${esc(ago(X.updated))}`:""}.</p>`:(L.home||L.away?`<div class="xi"><div><b>${esc(m.home)}</b><span>${esc(L.home)}</span></div><div><b>${esc(m.away)}</b><span>${esc(L.away)}</span></div></div>`:"")}${L.read?`<p>${esc(L.read)}</p><div class="lean">Llega mejor: ${esc(L.lean||"parejo")} <span class="conf ${conf}">${C[conf]}</span></div>`:""}</div></div>`;
 }
 
 const PROF={"top":"Mayor probabilidad del partido","fav-local":"Favorito local (1X2)","fav-visita":"Favorito visitante (1X2)","empate":"Empate (1X2)","over":"3 o más goles","under":"Menos de 3 goles","btts-si":"Ambos marcan: sí","btts-no":"Ambos marcan: no","marca-local":"Gol del local (75 %+)","marca-visita":"Gol del visitante (75 %+)"};
@@ -1617,6 +1638,14 @@ function wxRow(m){const W=m.weather;if(!W||!W.text)return"";const t=String(W.tex
 function failTxt(m,g,q){try{if(!g||g.main||m.review)return"";const P=g.ps&&g.ps[0];if(!P)return"";const p=Math.round(P.p*100),sc=String(m.score||"");let t="Se daba «"+P.label+"» con "+p+" % y no se cumplió (terminó "+sc+"). Con "+p+" %, algo distinto pasa unas "+(100-p)+" de cada 100 veces: no es un error de cálculo por sí solo, pero queda en el historial y el modelo lo revisa.";
  const s=sc.split("-").map(Number);if(s.length===2&&!isNaN(s[0])&&q&&q.fav!=="D"){const won=q.fav==="H"?s[0]>s[1]:s[1]>s[0];if(!won){const ft=q.fav==="H"?m.home:m.away,fp=Math.round((q.fav==="H"?q.H:q.A)*100);t+=" Además, el favorito ("+ft+", "+fp+" %) no ganó."}}
  return '<p class="exf"><b>Por qué falló:</b> '+esc(t)+'</p>'}catch(e){return""}}
+/* paquete 9: cancha con la alineación */
+function xiPitch(m,X){try{if(!X||!(X.home&&X.home.xi&&X.home.xi.length)&&!(X.away&&X.away.xi&&X.away.xi.length))return"";
+ const LN=["POR","DEF","MED","MEDIAPUNTA","DEL"],W=300,H=440,sur=n=>{const p=String(n||"").trim().split(/\s+/);let s=p.length>1?p[p.length-1]:p[0];if(s.length<=3&&p.length>2)s=p[p.length-2]+" "+s;return s.length>12?s.slice(0,11)+"…":s};
+ const side=(T,home)=>{if(!T||!T.xi||!T.xi.length)return"";const rows=LN.map(k=>T.xi.filter(p=>p.l===k)).filter(r=>r.length);const extra=T.xi.filter(p=>!LN.includes(p.l));if(extra.length)rows.push(extra);
+  const n=rows.length,y0=home?H-26:26,y1=home?H/2+30:H/2-30,col=home?"var(--pkh)":"var(--pka)";
+  return rows.map((r,i)=>{const y=n>1?y0+(y1-y0)*i/(n-1):y0;return r.map((p,j)=>{const x=W*(j+1)/(r.length+1);return '<g><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="'+col+'" stroke="#fff" stroke-width="1.5"/><text x="'+x.toFixed(1)+'" y="'+(y+21).toFixed(1)+'" text-anchor="middle">'+esc(sur(p.n))+'</text></g>'}).join("")}).join("")};
+ const fm=(t,T)=>esc(t)+(T&&T.formation?" · "+esc(T.formation):"");
+ return '<figure class="pch"><figcaption><span class="pkk pka">'+fm(m.away,X.away)+'</span><span class="pkk pkh">'+fm(m.home,X.home)+'</span></figcaption><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Alineaciones dibujadas en la cancha: '+esc(m.home)+' abajo, '+esc(m.away)+' arriba"><rect x="1" y="1" width="'+(W-2)+'" height="'+(H-2)+'" rx="6" class="pkf"/><g class="pkl"><line x1="1" y1="'+H/2+'" x2="'+(W-1)+'" y2="'+H/2+'"/><circle cx="'+W/2+'" cy="'+H/2+'" r="34"/><rect x="'+(W/2-70)+'" y="1" width="140" height="56"/><rect x="'+(W/2-70)+'" y="'+(H-57)+'" width="140" height="56"/><rect x="'+(W/2-30)+'" y="1" width="60" height="20"/><rect x="'+(W/2-30)+'" y="'+(H-21)+'" width="60" height="20"/></g>'+side(X.away,false)+side(X.home,true)+'</svg></figure>'}catch(e){return""}}
 /* paquete 3: zona horaria y mis ligas */
 const TZL=[["America/La_Paz","Bolivia"],["America/Argentina/Buenos_Aires","Argentina"],["America/Sao_Paulo","Brasil (Brasilia)"],["America/Santiago","Chile"],["America/Bogota","Colombia"],["America/Guayaquil","Ecuador"],["America/Asuncion","Paraguay"],["America/Lima","Perú"],["America/Montevideo","Uruguay"],["America/Caracas","Venezuela"],["America/Mexico_City","México (centro)"],["America/New_York","EE. UU. (este)"],["America/Los_Angeles","EE. UU. (oeste)"],["Europe/Madrid","España"],["Europe/London","Reino Unido"]];
 function tzOk(z){try{new Intl.DateTimeFormat("en",{timeZone:z});return true}catch(e){return false}}

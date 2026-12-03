@@ -47,6 +47,7 @@ fs.writeFileSync(path.join(out,'_headers'),`/data.json
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 `);
+try{const r=require('./seo-pages.js')(root,out);console.log('páginas para Google: '+r.partidos+' partidos, '+r.ligas+' ligas')}catch(e){console.log('páginas para Google: '+e.message)}
 try{require('./make-icons.js')}catch(e){console.log('íconos: '+e.message)}
 // 8) zip para subir a Netlify: con tar (separadores /), no con Compress-Archive de Windows, que usa \ y Netlify lo rechaza
 try{const zp=path.join(root,'panel-web.zip');if(fs.existsSync(zp))fs.unlinkSync(zp);require('child_process').execFileSync(process.platform==='win32'?'C:/Windows/System32/tar.exe':'tar',['-a','-c','-f',zp,...fs.readdirSync(out)],{cwd:out});console.log('panel-web.zip listo')}catch(e){console.log('No se pudo armar el zip: subí la carpeta web entera.')}
