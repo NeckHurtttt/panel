@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de fútbol</title>
+<meta name="description" content="Proyecciones estadísticas de fútbol: la variable de mayor probabilidad de cada partido, explicada, calificada en público y con aprendizajes que mejoran con cada cierre.">
+<meta name="theme-color" content="#0d5c3a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a sports analytics product, calm and confident
+   IDEA the match-day scoreboard of a stadium, applied to probabilities
+   PICTURE the real panel on desktop and phone, side by side, on the pitch-green band
+   COLOUR pitch green #0d5c3a band, white panels, scoreboard yellow #ffd21f for the accent
+   TYPE Barlow Condensed for titles and figures + Barlow for text
+   LAYOUT laptop: title and actions left, screenshots right on the green band; phone: title, screenshots, actions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#10201a,#e8f1ec);--mute:light-dark(#4d6359,#9db3a8);--pitch:#0d5c3a;--pitch2:#0a4d30;--chalk:#f4f8f5;--line:light-dark(#d7e3dc,#24362d);--soft:light-dark(#eef5f1,#15241c);--yel:#ffd21f;--card:light-dark(#fff,#13201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--pitch);color:var(--chalk);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 110px,rgba(255,255,255,.035) 110px 220px);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,6vw,68px);font-weight:800}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#d9eae1;margin:18px 0 26px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.pri{background:var(--yel);color:#1d1a00}
+.btn.sec{border:1px solid rgba(255,255,255,.45);color:var(--chalk)}
+.btn:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.shots{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:16px;align-items:end}
+.shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.25);box-shadow:0 18px 40px rgba(0,0,0,.28);background:#fff}
+.shots .ph{border-radius:22px;border:6px solid #0a1f15}
+.kpis{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px}
+.kpis div{display:flex;flex-direction:column}
+.kpis b{font-family:"Barlow Condensed",sans-serif;font-size:34px;color:var(--yel);line-height:1}
+.kpis span{font-size:14px;color:#cfe3d8}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:10px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:44em}
+.diff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.diff article{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.diff h3{font-size:24px;margin-bottom:8px}
+.diff p{margin:0;color:var(--mute)}
+.diff .n{display:inline-block;font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:700;color:var(--pitch);background:light-dark(#eaf6ef,#10291e);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.soft{background:var(--soft)}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.inc li{padding:12px 0;border-top:1px solid var(--line)}
+.inc b{display:block}
+.inc span{color:var(--mute);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;counter-reset:s}
+.steps div{position:relative;padding:20px 20px 20px 70px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--pitch);color:var(--chalk);font:700 18px/36px "Barlow Condensed",sans-serif;text-align:center}
+.steps b{display:block;font-size:18px}
+.steps p{margin:4px 0 0;color:var(--mute)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card);display:flex;flex-direction:column}
+.plan.full{border:2px solid var(--pitch)}
+.plan h3{font-size:28px}
+.price{font-family:"Barlow Condensed",sans-serif;font-size:30px;margin:6px 0 12px}
+.plan ul{margin:0 0 16px;padding-left:20px;color:var(--mute)}
+.plan li{margin:4px 0}
+.note{font-size:14px;color:var(--mute)}
+.faq{display:grid;gap:10px}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 18px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700}
+.faq p{margin:0 0 14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{margin:4px 0}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.shots{order:2}.htext{order:1}}
+@media(max-width:520px){.shots{grid-template-columns:minmax(0,1fr) minmax(0,.5fr)}.kpis b{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="hero band">
+<div class="wrap hgrid">
+<div class="htext">
+<h1>Lo más probable de cada partido, explicado y calificado</h1>
+<p class="lead">Un panel de análisis estadístico que, en cada partido, elige la variable de mayor probabilidad, te dice por qué, muestra si se cumplió y aprende de cada cierre para el próximo.</p>
+<div class="cta"><a class="btn pri" href="index.html">Abrir el panel</a><a class="btn sec" href="#como">Cómo funciona</a></div>
+<div class="kpis"><div><b>18</b><span>ligas y copas</span></div><div><b>En vivo</b><span>marcadores cada minuto</span></div><div><b>0 cuentas</b><span>funciona en tu navegador</span></div></div>
+</div>
+<div class="shots"><img src="img/panel-escritorio.jpg" alt="El panel en una computadora: tarjeta de un partido con 1X2, los dos marcadores probables y la variable de mayor probabilidad con su confianza" width="800" height="500"><img class="ph" src="img/panel-telefono.jpg" alt="El panel en un teléfono, con el menú de secciones abajo" width="375" height="812"></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>Qué lo hace distinto</h2>
+<p class="sub">Otras apps muestran datos. Esta se juega una lectura concreta por partido y la somete a prueba en público.</p>
+<div class="diff">
+<article><span class="n">Una conclusión</span><h3>La variable de mayor probabilidad</h3><p>Entre resultado, doble oportunidad, goles, goles por equipo, ambos marcan, tarjetas, córners y tiros, elige la más probable y explica por qué en una frase.</p></article>
+<article><span class="n">Transparencia</span><h3>Se califica sola</h3><p>Cada pronóstico se congela antes del inicio y al terminar queda acertado o fallado. La calidad del pronóstico, por liga y por tipo de variable, está a la vista.</p></article>
+<article><span class="n">Aprende</span><h3>Mejora con cada cierre</h3><p>Cada partido cerrado se suma a lo aprendido. Con 8 cierres o más y un desvío claro, ajusta los partidos que vienen; con menos, queda como guía.</p></article>
+<article><span class="n">Conversación</span><h3>Preguntale al partido</h3><p>Cada partido tiene su chat: «¿y si es menos?», «¿quién llega mejor?», «¿qué pasa si marca el visitante?». Responde con los datos de ese cruce.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band soft">
+<div class="wrap">
+<h2>Qué incluye</h2>
+<ul class="inc">
+<li><b>Proyección de cada partido</b><span>1X2, los dos marcadores más probables, goles esperados y escenarios, con la confianza calibrada por el historial.</span></li>
+<li><b>Investigación previa</b><span>Contexto de tabla, local y visitante, últimos 5 con córners y tarjetas, H2H, sistema, porteros y jugadores clave.</span></li>
+<li><b>Árbitro y contexto</b><span>Perfil disciplinario del árbitro, clásicos, eliminatorias y partidos parejos ajustan las tarjetas esperadas.</span></li>
+<li><b>Estadísticas esperadas</b><span>Tiros, tiros al arco, córners, posesión, faltas y tarjetas, coherentes con el pronóstico.</span></li>
+<li><b>En vivo</b><span>Marcadores y estados cada minuto, probabilidad que cambia con el marcador y estadísticas del partido.</span></li>
+<li><b>Equipos y ligas</b><span>Tablas con local y visita, ficha de cada equipo con su forma, comparador y calendario de la semana.</span></li>
+<li><b>Ligas</b><span>Premier, LaLiga, Serie A, Bundesliga, Ligue 1, Liga Portugal, Champions, Brasileirão, Liga MX, MLS, Argentina, Colombia, Chile, Perú, Ecuador, Uruguay, Paraguay y Bolivia.</span></li>
+<li><b>Funciona en el teléfono</b><span>Se instala como app y guarda lo último cargado para conexiones lentas.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="como">
+<div class="wrap">
+<h2>Cómo funciona</h2>
+<p class="sub">Todo el cálculo corre en tu navegador con datos deportivos públicos.</p>
+<div class="steps">
+<div><b>Mide a cada equipo</b><p>Toda la temporada y sus últimos 5 partidos oficiales, corregidos por el nivel de cada rival, más bajas, localía y H2H con peso bajo.</p></div>
+<div><b>Proyecta el partido</b><p>Calcula los goles esperados del cruce y la probabilidad de cada variable; elige la más probable que no sea casi segura.</p></div>
+<div><b>Revisa y aprende</b><p>Al terminar, califica la variable y suma ese cierre a los aprendizajes que afinan los partidos siguientes.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band soft">
+<div class="wrap">
+<h2>Planes</h2>
+<p class="sub">Propuesta de lanzamiento.</p>
+<div class="plans">
+<div class="plan"><h3>Gratis</h3><div class="price">0</div><ul><li>Partidos del día con su variable de mayor probabilidad</li><li>Marcadores en vivo</li><li>Historial de efectividad</li></ul><a class="btn sec" style="border-color:var(--line);color:var(--ink)" href="index.html">Empezar</a></div>
+<div class="plan full"><h3>Completo</h3><div class="price">Precio por definir</div><ul><li>Todas las ligas y copas</li><li>Investigación previa, árbitro y contexto</li><li>Chat de cada partido y chat del día</li><li>Equipos, ligas, comparador y calendario</li></ul><span class="note">Suscripción mensual o anual, cuando esté disponible.</span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Preguntas frecuentes</h2>
+<div class="faq">
+<details><summary>¿Es un servicio de apuestas?</summary><p>No. Es análisis estadístico y proyección deportiva: no ofrece cuotas, recomendaciones de juego ni nada para apostar.</p></details>
+<details><summary>¿Por qué a veces falla?</summary><p>Porque es una probabilidad: un 70 % significa que 3 de cada 10 veces no se cumple. El historial muestra cuánto se cumple de verdad y la confianza se corrige con eso.</p></details>
+<details><summary>¿Necesito crear una cuenta?</summary><p>Hoy no. Lo aprendido y el chat se guardan en tu navegador y podés descargar una copia.</p></details>
+<details><summary>¿De dónde salen los datos?</summary><p>De fuentes deportivas públicas: marcadores y estadísticas en vivo, tablas, forma reciente, alineaciones y árbitros.</p></details>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p><b>Panel de fútbol</b> · análisis estadístico y proyecciones deportivas. No garantiza resultados.</p>
+<p>Borrador de presentación: nombre, precios y contacto por definir antes del lanzamiento.</p>
+</div>
+</footer>
+</body>
+</html>

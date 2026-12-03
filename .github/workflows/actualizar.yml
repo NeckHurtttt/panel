@@ -1,0 +1,68 @@
+name: Actualizar panel
+
+# Horarios en UTC (Bolivia = UTC-4).
+# Completa: cada 3 horas (tablas, resultados, partidos nuevos, árbitros, alineaciones, forma, clima y estadísticas).
+# Rápida: cada hora a los 30 minutos (marcadores, congelado del pronóstico, alineaciones y estadísticas en vivo).
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+    - cron: "30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: panel
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Actualizar datos
+        run: |
+          if [ "${{ github.event.schedule }}" = "30 * * * *" ]; then
+            node ops/run-all.js --rapida || echo "Algún paso falló; se publica lo que quedó bien."
+          else
+            node ops/run-all.js || echo "Algún paso falló; se publica lo que quedó bien."
+          fi
+
+      - name: Probar los cálculos
+        run: node ops/test.js
+
+      - name: Guardar los datos en el repositorio
+        run: |
+          git config user.name "panel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "Datos actualizados $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Sin cambios en los datos"
+          git push
+
+      - name: Armar la versión web
+        run: node ops/build-web.js
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  publicar:
+    needs: actualizar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

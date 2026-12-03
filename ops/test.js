@@ -1,0 +1,23 @@
+// Pruebas automáticas de los cálculos del panel. Uso: node ops/test.js (desde la carpeta del panel)
+const fs=require('fs'),path=require('path');const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const grab=n=>{const i=html.indexOf('function '+n+'(');let d=0,j=html.indexOf('{',i);for(let k=j;k<html.length;k++){if(html[k]=='{')d++;else if(html[k]=='}'){d--;if(!d)return html.slice(i,k+1)}}throw new Error('no encontré '+n)};
+const a=html.indexOf('// ---- Variable de mayor probabilidad ampliada'),b=html.indexOf('// variable anterior',a);if(a<0||b<0)throw new Error('no encontré el bloque de la variable');
+const code=grab('poisson')+'\n'+html.slice(a,b)+'\n;return{topVar,tvTest,poisson,cntOver,statSum,TVCAP};';
+const L=new Function('qFam',code)(()=> 'Goles');
+let ok=0,fail=0;const t=(name,cond)=>{if(cond){ok++}else{fail++;console.log('FALLA:',name)}};const near=(x,y,e)=>Math.abs(x-y)<(e||1e-6);
+// 1) Poisson: las probabilidades suman 1
+for(const[lh,la]of[[1.4,1.1],[0.4,2.6],[2.2,0.3]]){const q=L.poisson(lh,la);t(`poisson ${lh}-${la} suma 1`,near(q.H+q.D+q.A,1,1e-9));t(`poisson ${lh}-${la} ambos marcan entre 0 y 1`,q.B>=0&&q.B<=1)}
+// 2) Variable: complementos, doble oportunidad y techo de 85 %
+for(const[lh,la,cm]of[[1.5,1.2,3.8],[2.6,0.4,4.4],[0.9,0.8,null],[3.1,2.4,5.2]]){const R=L.topVar(lh,la,cm,'Local','Visita',{co:cm?9.4:null,sh:cm?24:null,ot:cm?8.5:null,oth:cm?4.6:null,ota:cm?3.9:null}),g=k=>(R.all.find(v=>v.k===k)||{}).p;
+ t(`${lh}-${la}: más y menos de 2.5 suman 1`,near(g('o25')+g('u25'),1));t(`${lh}-${la}: 1X + gana visitante = 1`,near(g('1X')+g('2'),1,1e-9));t(`${lh}-${la}: ambos marcan sí + no = 1`,near(g('bs')+g('bn'),1));
+ t(`${lh}-${la}: todas entre 0 y 1`,R.all.every(v=>v.p>=0&&v.p<=1));const el=R.all.filter(v=>v.p>=0.5&&v.p<=L.TVCAP);t(`${lh}-${la}: la elegida respeta el techo de 85 %`,!el.length||R.top.p<=L.TVCAP);
+ t(`${lh}-${la}: la elegida es la de mayor probabilidad entre las informativas`,!el.length||el.every(v=>v.p<=R.top.p+1e-12))}
+// 3) Pruebas de cumplimiento con el marcador y con estadísticas
+const S={home:{corners:6,yellows:2,reds:0,shots:14,onTarget:5},away:{corners:4,yellows:3,reds:1,shots:9,onTarget:2},ht:{score:[1,0]}};
+t('más de 2.5 con 2-1 se cumple',L.tvTest('o25')(2,1)===true);t('más de 2.5 con 1-0 no se cumple',L.tvTest('o25')(1,0)===false);t('local o empate con 1-1 se cumple',L.tvTest('1X')(1,1)===true);
+t('más de 5.5 tarjetas con 6 se cumple',L.tvTest('c_o_5')(0,0,S)===true);t('menos de 9.5 córners con 10 no se cumple',L.tvTest('k_u_9')(0,0,S)===false);
+t('tiros al arco del local más de 4.5 con 5 se cumple',L.tvTest('th_o_4')(0,0,S)===true);t('gol en el primer tiempo con 1-0 al descanso se cumple',L.tvTest('g1h')(1,0,S)===true);
+t('sin estadísticas no se califica (null)',L.tvTest('k_o_9')(1,0,null)===null);t('suma de tarjetas incluye rojas',L.statSum(S,'cards')===6);
+// 4) Distribución de conteos: más línea, menos probabilidad
+t('córners: P(más de 8.5) > P(más de 10.5)',L.cntOver(9.4,8,1.5)>L.cntOver(9.4,10,1.5));
+console.log(`${ok} pruebas bien, ${fail} con falla`);process.exit(fail?1:0);
