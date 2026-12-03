@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historial público de efectividad · Panel de fútbol</title>
+<meta name="description" content="Cada pronóstico del panel se congela antes del partido y queda guardado en GitHub con su fecha y hora. Acá se califica en público, sin borrar los que fallaron.">
+<meta name="theme-color" content="#0d5c3a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#10201a,#e8f1ec);--mute:light-dark(#4d6359,#9db3a8);--pitch:#0d5c3a;--line:light-dark(#d7e3dc,#24362d);--soft:light-dark(#eef5f1,#15241c);--yel:#ffd21f;--ok:light-dark(#0f7a45,#4cc98a);--bad:light-dark(#b4332b,#ff8a80)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.top{background:var(--pitch);color:#f4f8f5;padding:28px 0 32px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.01em}
+h2{font-size:22px;margin:0 0 6px}
+.top p{max-width:680px;margin:0;opacity:.92}
+.nav{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+.nav a{text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px}
+.nav a:hover{background:rgba(255,255,255,.12)}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--mute);margin:0 0 16px;max-width:720px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi small{display:block;color:var(--mute);font-size:12.5px;margin-top:4px}
+.bars{display:grid;gap:8px;max-width:720px}
+.bar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:14px;background:var(--soft);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--pitch);border-radius:7px}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--yel)}
+.bar em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute);margin-top:3px}
+.muted{color:var(--mute);font-size:14px}
+.proof{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:12px;padding:14px 16px;max-width:760px}
+.proof p{margin:6px 0}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13.5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav class="nav"><a href="index.html">Abrir el panel</a><a href="presentacion.html">Presentación</a><a href="#regla">Cómo se califica</a></nav>
+<h1>Historial público de efectividad</h1>
+<p>Cada pronóstico se congela antes del partido y queda guardado en GitHub con su fecha y hora, así que nadie lo puede cambiar después. Acá se califican todos, también los que fallaron.</p>
+</div></header>
+
+<main>
+<section><div class="wrap">
+<h2>Resumen</h2>
+<p class="sub" id="rango">Cargando datos…</p>
+<div class="kpis" id="kpis"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>¿Los porcentajes se cumplen?</h2>
+<p class="sub">Todas las lecturas calificadas, agrupadas por la probabilidad que el panel les daba. Si el modelo está bien calibrado, la barra verde llega cerca de la marca amarilla: lo que se dio a un 70 % debería cumplirse cerca del 70 % de las veces.</p>
+<div class="bars" id="cal"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Partido por partido</h2>
+<p class="sub">Los más recientes primero. ✓ se cumplió · ✗ no se cumplió.</p>
+<div class="tools"><select id="fl" aria-label="Filtrar por liga"><option value="">Todas las ligas</option></select><input id="fq" type="search" placeholder="Buscar equipo" aria-label="Buscar equipo"></div>
+<div class="tbl"><table><thead><tr><th>Partido</th><th>Congelado</th><th>Resultado (1/X/2)</th><th>Goles (2,5)</th><th>Ambos marcan</th><th>Marcador probable</th><th>Final</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted" id="cnt"></p>
+</div></section>
+
+<section id="regla"><div class="wrap">
+<h2>Cómo se califica</h2>
+<div class="proof">
+<p><b>Qué cuenta.</b> Solo los pronósticos congelados antes del pitazo inicial. Los que se congelaron tarde o se reconstruyeron después aparecen en la tabla con su marca, pero no suman al resumen.</p>
+<p><b>Qué se califica.</b> Tres lecturas que el panel calcula para todos los partidos: el resultado más probable (1, X o 2), si habrá más o menos de 2,5 goles y si marcan los dos equipos. La <b>lectura más firme</b> es la de mayor probabilidad entre esas tres. La variable completa del panel también mira tarjetas, córners y tiros, y se califica dentro del panel.</p>
+<p><b>Precisión del resultado (Brier).</b> Mide qué tan cerca estuvieron las probabilidades de 1, X y 2 de lo que pasó: 0 es perfecto y repartir un tercio a cada opción da 0,667. Cuanto más bajo, mejor.</p>
+<p><b>Cómo verificarlo.</b> El robot guarda cada actualización en el repositorio público con fecha y hora. En el <a id="gh" href="#">historial de cambios de data.json</a> se ve cuándo se congeló cada pronóstico, antes de que se jugara el partido. Los partidos anteriores al 3/12/2026 se congelaron en la computadora del autor, antes de que existiera el repositorio.</p>
+<p class="muted">Análisis estadístico, sin garantía de resultados. No es un servicio de apuestas.</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Panel de fútbol · datos deportivos públicos · se actualiza solo cada hora.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var GH_START=Date.parse("2026-12-03T03:10:00Z");
+var host=location.hostname,repo="https://github.com/RodrigoCamach0/panel";
+if(/\.github\.io$/.test(host)){var seg=location.pathname.split("/").filter(Boolean)[0];if(seg&&!/\.html$/.test(seg))repo="https://github.com/"+host.split(".")[0]+"/"+seg}
+document.getElementById("gh").href=repo+"/commits/main/data.json";
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pc(x){return Math.round(x*100)+" %"}
+function num(x,d){return x.toFixed(d).replace(".",",")}
+function grade(m){
+ var p=m.pred,g=/(\d+)\D+(\d+)/.exec(m.score||"");if(!p||!g)return null;
+ var hg=+g[1],ag=+g[2],ko=Date.parse(m.date+"T"+(m.time||"00:00")+":00-04:00"),at=Date.parse(p.at||"");
+ var valid=!p.late&&!p.rebuilt&&isFinite(at)&&isFinite(ko)&&at<ko;
+ var res=[["1",+p.H],["X",+p.D],["2",+p.A]].sort(function(a,b){return b[1]-a[1]})[0],act=hg>ag?"1":hg<ag?"2":"X";
+ var o=+p.O,ov=o>=.5,tot=hg+ag,b=+p.B,bs=b>=.5,both=hg>0&&ag>0;
+ var R={k:"res",lab:res[0]==="1"?"Gana "+m.home:res[0]==="2"?"Gana "+m.away:"Empate",p:res[1],hit:res[0]===act};
+ var G={k:"gol",lab:ov?"Más de 2,5":"Menos de 2,5",p:ov?o:1-o,hit:ov?tot>2:tot<3};
+ var B={k:"amb",lab:bs?"Sí":"No",p:bs?b:1-b,hit:bs?both:!both};
+ var top=[R,G,B].sort(function(a,b){return b.p-a.p})[0];
+ var sc=p.score&&p.score.length===2?p.score:null,scHit=sc&&sc[0]===hg&&sc[1]===ag;
+ var oh=act==="1"?1:0,od=act==="X"?1:0,oa=act==="2"?1:0,brier=Math.pow(p.H-oh,2)+Math.pow(p.D-od,2)+Math.pow(p.A-oa,2);
+ return{m:m,valid:valid,why:p.rebuilt?"reconstruido":p.late?"congelado tarde":!(at<ko)?"congelado después del inicio":"",onGH:isFinite(at)&&at>=GH_START,R:R,G:G,B:B,top:top,sc:sc,scHit:scHit,brier:brier,ko:ko,at:at};
+}
+function cell(r){return '<span class="'+(r.hit?"ok":"bad")+'">'+(r.hit?"✓":"✗")+"</span> "+esc(r.lab)+' <span class="muted">'+pc(r.p)+"</span>"}
+fetch("data.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
+ var all=(d.history||[]).map(grade).filter(Boolean).sort(function(a,b){return b.ko-a.ko});
+ var V=all.filter(function(x){return x.valid});
+ var rate=function(arr,f){var n=arr.length,h=arr.filter(f).length;return{n:n,h:h,r:n?h/n:0}};
+ var t=rate(V,function(x){return x.top.hit}),re=rate(V,function(x){return x.R.hit}),go=rate(V,function(x){return x.G.hit}),am=rate(V,function(x){return x.B.hit}),sc=rate(V,function(x){return x.scHit});
+ var avgTop=V.length?V.reduce(function(s,x){return s+x.top.p},0)/V.length:0;
+ var bri=V.length?V.reduce(function(s,x){return s+x.brier},0)/V.length:0;
+ var ds=all.map(function(x){return x.m.date}).sort();
+ document.getElementById("rango").textContent=all.length?(V.length+" partidos calificados de "+all.length+" cerrados, del "+ds[0].split("-").reverse().join("/")+" al "+ds[ds.length-1].split("-").reverse().join("/")+". Datos actualizados: "+(d.updated||"")+"."):"Todavía no hay partidos cerrados.";
+ var K=document.getElementById("kpis");
+ function kpi(v,l,s){var e=el("div","kpi");e.innerHTML="<b>"+v+"</b><span>"+l+"</span>"+(s?"<small>"+s+"</small>":"");K.appendChild(e)}
+ if(V.length){
+  kpi(pc(t.r),"Lectura más firme",t.h+" de "+t.n+" · el panel les daba "+pc(avgTop)+" en promedio");
+  kpi(pc(re.r),"Resultado más probable",re.h+" de "+re.n);
+  kpi(pc(go.r),"Goles (más o menos de 2,5)",go.h+" de "+go.n);
+  kpi(pc(am.r),"Ambos marcan",am.h+" de "+am.n);
+  kpi(sc.h+" de "+sc.n,"Marcador exacto","el más difícil de acertar");
+  kpi(num(bri,3),"Precisión del resultado (Brier)","0 es perfecto; al azar da 0,667");
+ }
+ var bins=[[.5,.6],[.6,.7],[.7,.8],[.8,1.01]],C=document.getElementById("cal"),items=[];
+ V.forEach(function(x){items.push(x.R,x.G,x.B)});
+ bins.forEach(function(b){
+  var s=items.filter(function(r){return r.p>=b[0]&&r.p<b[1]});if(!s.length)return;
+  var h=s.filter(function(r){return r.hit}).length,avg=s.reduce(function(a,r){return a+r.p},0)/s.length;
+  var e=el("div","bar");e.innerHTML="<span>"+Math.round(b[0]*100)+"–"+(b[1]>1?100:Math.round(b[1]*100))+" %</span>"+'<div class="track"><div class="fill" style="width:'+(h/s.length*100).toFixed(1)+'%"></div><div class="mark" style="left:'+(avg*100).toFixed(1)+'%"></div></div>'+"<em>"+pc(h/s.length)+" · "+h+" de "+s.length+"</em>";C.appendChild(e)});
+ if(!C.children.length)C.appendChild(el("p","muted","Faltan partidos calificados."));
+ var fl=document.getElementById("fl"),fq=document.getElementById("fq");
+ Array.from(new Set(all.map(function(x){return x.m.comp}))).sort().forEach(function(c){var o=el("option");o.value=c;o.textContent=c;fl.appendChild(o)});
+ function draw(){
+  var L=fl.value,q=fq.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""),T=document.getElementById("rows");T.innerHTML="";var n=0;
+  all.forEach(function(x){var m=x.m;if(L&&m.comp!==L)return;if(q&&(m.home+" "+m.away).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").indexOf(q)<0)return;n++;
+   var tr=el("tr");
+   var fz=isFinite(x.at)?new Date(x.at).toLocaleString("es-BO",{timeZone:"America/La_Paz",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+   tr.innerHTML="<td><b>"+esc(m.home)+"</b> – <b>"+esc(m.away)+"</b><br><span class=\"muted\">"+esc(m.comp)+" · "+m.date.split("-").reverse().join("/")+" "+esc(m.time||"")+"</span>"+(x.valid?"":'<br><span class="tag">no cuenta: '+esc(x.why)+"</span>")+"</td>"
+    +'<td class="n">'+fz+(x.onGH?'<br><span class="tag">en GitHub</span>':"")+"</td>"
+    +"<td>"+cell(x.R)+(x.top===x.R?'<br><span class="tag">más firme</span>':"")+"</td>"
+    +"<td>"+cell(x.G)+(x.top===x.G?'<br><span class="tag">más firme</span>':"")+"</td>"
+    +"<td>"+cell(x.B)+(x.top===x.B?'<br><span class="tag">más firme</span>':"")+"</td>"
+    +'<td class="n">'+(x.sc?'<span class="'+(x.scHit?"ok":"bad")+'">'+(x.scHit?"✓":"✗")+"</span> "+x.sc[0]+"-"+x.sc[1]:"—")+"</td>"
+    +'<td class="n"><b>'+esc(m.score)+"</b></td>";
+   T.appendChild(tr)});
+  document.getElementById("cnt").textContent=n+" partidos en la lista.";
+ }
+ fl.onchange=draw;fq.oninput=draw;draw();
+}).catch(function(){document.getElementById("rango").textContent="No se pudieron cargar los datos. Probá de nuevo en un rato."});
+})();
+</script>
+</body>
+</html>
