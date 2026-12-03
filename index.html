@@ -627,6 +627,31 @@ body{padding-bottom:64px}
 .daya{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .daya .chm{margin:0}
 .brand{margin:0;line-height:0}.brand svg{display:block;height:clamp(30px,4.2vw,40px);width:auto}
+.hero{display:grid;color:#fff;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center;background:rgba(10,4,30,.28);border:2px solid rgba(198,255,61,.4);border-radius:16px;padding:24px 26px;margin:0 0 18px;position:relative}
+.hero[hidden]{display:none}
+.hero .hzeb{color:var(--lima);font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.hero h2{color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.02;margin:6px 0 10px;color:#fff}
+.hero h2 em{font-style:normal;color:var(--lima)}
+.hero .hzsub{color:#e6defb;font-size:16px;line-height:1.5;margin:0 0 16px;max-width:58ch}
+.hero .hzcta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero .hzb1{background:var(--lima);color:#1F0D52;border:0;border-radius:999px;padding:13px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.hero .hzb1:hover{filter:brightness(1.06)}
+.hero .hzb2{color:#fff;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none}
+.hero .hzb2:hover{border-color:#fff}
+.hero .hzst{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;color:#ddd3f7;font-size:14px}
+.hero .hzst b{display:block;color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1}
+.hero .hzpk{display:flex;flex-direction:column;gap:2px;width:100%;background:#1F0D52;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:18px;text-align:left;color:#fff;cursor:pointer;font:inherit}
+.hero .hzpk:hover{border-color:var(--lima)}
+.hero .hzpk[hidden]{display:none}
+.hzpk .pl{font-size:12px;color:var(--lima);font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.hzpk .pm{font-size:20px;font-weight:700;margin-top:6px;line-height:1.2}
+.hzpk .pt{font-size:13px;color:#ddd3f7}
+.hzpk .pv{display:flex;align-items:baseline;gap:10px;margin-top:12px;font-size:16px}
+.hzpk .pv b{font-family:"Barlow Condensed",sans-serif;font-size:50px;color:var(--lima);line-height:1}
+.hzpk .pg{font-size:12px;color:#c4b6ee;margin-top:10px}
+.hero .hzx{position:absolute;top:6px;right:8px;background:none;border:0;color:#ddd3f7;font-size:24px;line-height:1;cursor:pointer;padding:6px 10px;border-radius:8px}
+.hero .hzx:hover{color:#fff;background:rgba(255,255,255,.08)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:18px 16px;gap:14px}.hero .hzst{gap:18px;margin-top:14px}.hero .hzsub{font-size:15px;margin-bottom:12px}.hero .hzcta{gap:8px}.hero .hzb1{flex:1 1 100%;text-align:center}.hero .hzb2{flex:1 1 0;text-align:center;font-size:14px;padding:9px 8px}.hero .hzst b{font-size:26px}}
 </style>
 </head>
 <body>
@@ -637,6 +662,18 @@ body{padding-bottom:64px}
 <h1 class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 340 120" height="38" width="108" role="img" aria-label="xGol+"><title>xGol+</title><g stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="48" x2="48" y2="92" stroke="#F4F8F5"/><line x1="48" y1="48" x2="8" y2="92" stroke="#F4F8F5"/><path d="M158.0 50.0A42 42 0 1 1 148.2 23.0" fill="none" stroke="#C6FF3D"/><line x1="124" y1="50" x2="158" y2="50" stroke="#C6FF3D"/><circle cx="204" cy="70" r="22" fill="none" stroke="#C6FF3D"/><line x1="252" y1="8" x2="252" y2="92" stroke="#C6FF3D"/><line x1="276" y1="24" x2="308" y2="24" stroke="#C6FF3D"/><line x1="292" y1="8" x2="292" y2="40" stroke="#C6FF3D"/></g></svg></h1>
 <div class="fresh" aria-live="polite"><b><span class="dot" id="dot"></span><span id="fresh">Cargando datos…</span></b><span id="nextrun"></span><span class="chk"><span id="chk" role="status"></span><button class="rbtn" id="refresh" type="button">Actualizar ahora</button></span></div>
 </div>
+<section class="hero" id="hero" aria-label="Bienvenida">
+<button type="button" class="hzx" id="herox" aria-label="Cerrar la bienvenida">×</button>
+<div class="hzc">
+<span class="hzeb">Proyecciones de fútbol con datos</span>
+<h2>Lo más probable de cada partido, <em>antes de que empiece</em>.</h2>
+<p class="hzsub">Probabilidades, marcadores probables y estadísticas esperadas de las principales ligas de América y Europa, con un historial público que muestra cuántas veces se cumplió. Gratis y sin registrarte.</p>
+<div class="hzcta"><button type="button" class="hzb1" id="herogo">Ver los partidos de hoy</button><a class="hzb2" href="https://rodrigocamach0.github.io/panel/presentacion.html" target="_blank" rel="noopener">Cómo funciona</a><a class="hzb2" href="https://rodrigocamach0.github.io/panel/efectividad.html" target="_blank" rel="noopener">Ver la efectividad</a></div>
+<div class="hzst"><span><b id="hsn">–</b>partidos hoy</span><span><b id="hsl">–</b>en juego ahora</span><span><b id="hsc">–</b>ligas y copas</span></div>
+</div>
+<div class="hzs"><button type="button" class="hzpk" id="heropk" hidden><span class="pl" id="hpl0">El más claro de hoy</span><span class="pm" id="hpm"></span><span class="pt" id="hpt"></span><span class="pv"><b id="hpp"></b><span id="hpl"></span></span><span class="pg">Tocá para ver el análisis completo. Análisis estadístico, sin garantía de resultados.</span></button></div>
+</section>
+<script>try{if(localStorage.getItem("panel-hero")==="\"off\"")document.getElementById("hero").hidden=true}catch(e){}</script>
 <div class="board">
 <section class="now" id="now" aria-live="polite"><h2>Ahora</h2><p class="empty" style="color:#ddd3f7">Cargando…</p></section>
 <section class="since" id="since"><h2>Desde tu última visita</h2><p class="ok">Cargando…</p></section>
@@ -1986,6 +2023,20 @@ function ntCheck(){if(!data||!ntCan())return;const on=ntOn(),out=[],now=Date.now
  store.set(NTK,NTS);if(on)out.slice(0,4).forEach(([t,b,id])=>ntShow(t,b,id))}
 async function ntToggle(){if(!ntCan())return;if(NTS.on){NTS.on=false;store.set(NTK,NTS);return}const p=Notification.permission==="granted"?"granted":await Notification.requestPermission();if(p==="granted"){NTS.on=true;store.set(NTK,NTS);ntShow("Avisos activados","Te avisamos de alineaciones, goles, finales y cambios de variable de tus equipos favoritos.","avisos-on")}}
 {const R0=render;render=function(){const r=R0.apply(this,arguments);try{ntCheck()}catch(e){}return r}}
+/* bienvenida */
+function heroUp(){const s=$("hero");if(!s)return;if(store.get("panel-hero",null)==="off"){s.hidden=true;return}if(!data)return;
+ const hoy=new Date().toLocaleDateString("en-CA",{timeZone:"America/La_Paz"}),M=data.matches||[];
+ $("hsn").textContent=M.filter(m=>m.date===hoy).length;$("hsl").textContent=M.filter(m=>m.status==="en juego").length;$("hsc").textContent=new Set(M.map(m=>m.comp)).size;
+ const c=document.querySelector(".dcard"),pk=$("heropk");if(!c||!pk){if(pk)pk.hidden=true;return}
+ const g=s=>{const e=c.querySelector(s);return e?e.textContent:""};const v=c.querySelector(".dv");
+ $("hpm").textContent=g(".dm");$("hpt").textContent=g(".dt");$("hpp").textContent=v&&v.querySelector("b")?v.querySelector("b").textContent:"";$("hpl").textContent=v?v.textContent.replace($("hpp").textContent,"").trim():"";pk.dataset.go=c.dataset.goto||"";$("hpl0").textContent=(c.dataset.goto||"").slice(0,10)===hoy?"El más claro de hoy":"El más claro de mañana";pk.hidden=false}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("#herox,#herogo,#heropk");if(!t)return;
+ if(t.id==="herox"){store.set("panel-hero","off");$("hero").hidden=true;try{anEv("bienvenida: cerrada")}catch(x){}return}
+ try{anEv("bienvenida: "+(t.id==="herogo"?"ver partidos":"partido destacado"))}catch(x){}
+ if(t.id==="herogo"){const f=$("fx");if(f)(f.closest("section")||f).scrollIntoView({behavior:"smooth",block:"start"});return}
+ const c=[...document.querySelectorAll(".dcard")].find(x=>x.dataset.goto===t.dataset.go);if(c)c.click()});
+{const R1=render;render=function(){const r=R1.apply(this,arguments);try{heroUp()}catch(e){}return r}}
+
 function sbSave(){if(SBS)store.set(SBK,SBS);else localStorage.removeItem(SBK)}
 async function sbUser(at){const u=await sbReq("/auth/v1/user",{headers:{Authorization:"Bearer "+at}},false);return u}
 async function sbFromHash(){const hs=location.hash||"";if(!/access_token=|error_description=/.test(hs))return;const p=new URLSearchParams(hs.slice(1));history.replaceState(null,"",location.pathname+location.search);
