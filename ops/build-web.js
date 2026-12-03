@@ -14,7 +14,8 @@ html=html.replace('</head>',head+'\n</head>');fs.writeFileSync(path.join(out,'in
 // 3b) archivos fijos (presentación e imágenes) desde ops/static
 const cp=(a,b)=>{for(const x of fs.readdirSync(a)){const s=path.join(a,x),d=path.join(b,x);if(fs.statSync(s).isDirectory()){fs.mkdirSync(d,{recursive:true});cp(s,d)}else fs.copyFileSync(s,d)}};if(fs.existsSync(path.join(__dirname,"static")))cp(path.join(__dirname,"static"),out);
 // 4) datos
-fs.copyFileSync(path.join(root,'data.json'),path.join(out,'data.json'));
+// los resultados de liga (solo sirven para listas de equipos) van aparte y se cargan después: la primera carga pesa menos
+{const D=JSON.parse(fs.readFileSync(path.join(root,'data.json'),'utf8')),X={updated:D.updated,data:{}};for(const k of ['leagueResults'])if(D[k]!==undefined){X.data[k]=D[k];delete D[k]}D.extra='data-extra.json';fs.writeFileSync(path.join(out,'data.json'),JSON.stringify(D));fs.writeFileSync(path.join(out,'data-extra.json'),JSON.stringify(X))}
 // 5) manifiesto e ícono
 fs.writeFileSync(path.join(out,'manifest.webmanifest'),JSON.stringify({name:"xGol+ · Proyecciones de fútbol",short_name:"xGol+",description:"Proyecciones estadísticas de fútbol, en vivo y con aprendizajes.",start_url:".",scope:".",display:"standalone",background_color:"#1F0D52",theme_color:"#3B1A8C",lang:"es",icons:[{src:"icon.svg",sizes:"any",type:"image/svg+xml",purpose:"any"},{src:"icon-192.png",sizes:"192x192",type:"image/png"},{src:"icon-512.png",sizes:"512x512",type:"image/png"},{src:"icon.svg",sizes:"any",type:"image/svg+xml",purpose:"maskable"}]},null,1));
 // el ícono (icon.svg y PNG) lo genera make-icons.js con la marca xGol+ (ops/brand.js)
@@ -24,11 +25,13 @@ fs.writeFileSync(path.join(out,'sw.js'),`const C="panel-${ver}",SHELL=["./","ind
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.filter(Boolean))).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;const u=new URL(r.url);if(u.origin!==location.origin)return;
- if(u.pathname.endsWith("data.json")){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put("data.json",cp));return res}).catch(()=>caches.match("data.json")));return}
+ const dn=(u.pathname.match(/(data(?:-extra)?[.]json)$/)||[])[1];if(dn){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(dn,cp));return res}).catch(()=>caches.match(dn)));return}
  e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})))});
 `);
 // 7) cabeceras para el hosting (Netlify y Cloudflare Pages): datos y service worker siempre frescos; estilos y código, revalidados
 fs.writeFileSync(path.join(out,'_headers'),`/data.json
+  Cache-Control: no-cache
+/data-extra.json
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache

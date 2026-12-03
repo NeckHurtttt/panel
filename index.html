@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://rodrigocamach0.github.io/panel/">
 <meta property="og:locale" content="es_LA">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{if(!/claude\.ai|claudeusercontent/.test(location.hostname))window.__dj=fetch("data.json?t="+Date.now(),{cache:"no-store"})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -753,6 +754,26 @@ body.sbon .fxt{top:56px}
 #tour .tb2{display:flex;justify-content:space-between;gap:8px}
 #tour button{border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:none;color:#fff}
 #tour .tnx{background:var(--lima);color:#1F0D52;border-color:var(--lima)}
+.ex2:not(.exo) .exl,.ex2:not(.exo) .exr,.ex2:not(.exo) .exm,.ex2:not(.exo) .exlg{display:none}
+.exmore{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.exmore:hover{border-color:var(--acc)}
+.exmore::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px)}
+.ex2.exo .exmore::after{transform:rotate(-135deg) translate(-1px,-1px)}
+.vwt{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;margin:0 0 12px}
+.vwt button{border:0;background:none;color:var(--mute);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.vwt button[aria-pressed="true"]{background:var(--accbg);color:var(--acc)}
+/* sistema de diseño: un solo tamaño de botón, mismas esquinas y espacios en todo el panel */
+:root{--r-card:14px;--r-in:12px;--r-ctl:999px;--h-ctl:40px;--fs-ctl:14px;--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px}
+.rbtn,.chip,.btn,.more,.btn2,.d5b,.exmore,.tbtn,.sbb,.ajb1,.ajb2,.hzb2,.shr button,.ajf button,.vwt,.search{border-radius:var(--r-ctl)}
+.rbtn,.chip,.btn,.more,.btn2,.d5b,.exmore,.tbtn,.ajb1,.ajb2,.shr button,.ajf button{min-height:var(--h-ctl);font-size:var(--fs-ctl);font-weight:600;padding-inline:var(--sp4);display:inline-flex;align-items:center;justify-content:center;gap:var(--sp2);line-height:1.2}
+.btn2,.ajb1,.ajf .ajok{font-weight:700}
+.rbtn{min-height:36px}
+.search{min-height:var(--h-ctl)}
+select{border-radius:var(--r-in);min-height:var(--h-ctl)}
+article.m,.dcard,.acctd,.sd,.altcfg,.abd,.hzpk,.ajb{border-radius:var(--r-card)}
+.ex2,.exq,.exp>span{border-radius:var(--r-in)}
+.vwt button{min-height:32px}
+@media (pointer:coarse){.rbtn{min-height:44px}}
 </style>
 </head>
 <body>
@@ -2202,6 +2223,20 @@ let SHDL=(()=>{const m=location.hash.match(/^#p=(.+)$/);return m?decodeURICompon
 function shDeep(){if(!SHDL||!data)return;const k=SHDL;if(!(data.matches||[]).some(x=>mk(x)===k)){SHDL=null;return}SHDL=null;setTimeout(()=>{const b=document.createElement("button");b.hidden=true;b.dataset.goto=k;document.body.appendChild(b);b.click();b.remove()},300)}
 addEventListener("hashchange",()=>{const m=location.hash.match(/^#p=(.+)$/);if(m){SHDL=decodeURIComponent(m[1]);shDeep()}});
 {const R2=render;render=function(){const r=R2.apply(this,arguments);try{shDeep()}catch(e){}return r}}
+/* paquete 4: tarjeta compacta con el análisis al tocar */
+let VW=store.get("panel-vista","compacta");const EXO=new Set();
+function exKey(ex){const a=ex.closest("article[data-k]");return a?a.dataset.k:""}
+function exSet(ex,on){ex.classList.toggle("exo",on);const b=ex.querySelector(".exmore");if(b){b.setAttribute("aria-expanded",String(on));b.firstChild.textContent=on?"Ocultar análisis":"Ver análisis completo"}const k=exKey(ex);if(k){if(on)EXO.add(k);else EXO.delete(k)}}
+function exAdd(){document.querySelectorAll("#fx .ex2").forEach(ex=>{if(ex.querySelector(".exmore"))return;const b=document.createElement("button");b.type="button";b.className="exmore";b.appendChild(document.createTextNode("Ver análisis completo"));
+  const r=ex.querySelector(".exr");if(r)r.before(b);else ex.appendChild(b);exSet(ex,VW==="completa"||EXO.has(exKey(ex)))});
+ const fx=$("fx"),t=fx&&fx.querySelector(".fxt");if(t&&!fx.querySelector(".vwt")){const v=document.createElement("div");v.className="vwt";v.setAttribute("role","group");v.setAttribute("aria-label","Vista de las tarjetas");v.innerHTML='<button type="button" data-vw="compacta">Compacta</button><button type="button" data-vw="completa">Completa</button>';t.after(v)}
+ document.querySelectorAll("[data-vw]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vw===VW)))}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest(".exmore,[data-vw],[data-goto]");if(!t)return;
+ if(t.classList.contains("exmore")){const ex=t.closest(".ex2");exSet(ex,!ex.classList.contains("exo"));try{anEv("tarjeta: "+(ex.classList.contains("exo")?"abrir":"cerrar")+" análisis")}catch(x){}return}
+ if(t.dataset.vw){VW=t.dataset.vw;store.set("panel-vista",VW);EXO.clear();document.querySelectorAll("#fx .ex2").forEach(ex=>exSet(ex,VW==="completa"));document.querySelectorAll("[data-vw]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.vw===VW)));try{anEv("vista: "+VW)}catch(x){}return}
+ const k=t.dataset.goto;if(k)setTimeout(()=>{const a=[...document.querySelectorAll("#fx article[data-k]")].find(x=>x.dataset.k===k),ex=a&&a.querySelector(".ex2");if(ex)exSet(ex,true)},80)});
+{const fx=$("fx");if(fx&&"MutationObserver" in window){let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;setTimeout(()=>{pend=0;try{exAdd()}catch(e){}},40)}).observe(fx,{childList:true,subtree:true})}try{exAdd()}catch(e){}}
+
 /* paquete 3: ajustes (mis ligas y zona horaria) */
 function ajComps(){const c={};[...(data&&data.matches||[]),...(data&&data.results||[])].forEach(x=>{if(x.comp)c[x.comp]=(c[x.comp]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])}
 function ajOpen(){let d=$("ajd");if(!d){d=document.createElement("dialog");d.id="ajd";d.className="acctd";document.body.appendChild(d)}
@@ -2501,7 +2536,8 @@ function toast(msg){$("toastmsg").innerHTML=msg;$("toast").classList.add("show")
 let SEED=null,STANDALONE=false;
 async function load(manual){
 if(CHK.busy)return;CHK.busy=true;chkUI();const hm=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
-try{let d=null;try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(r.ok)d=await r.json()}catch(e){}
+try{let d=null;try{let r=null;if(window.__dj){const p=window.__dj;window.__dj=null;r=await p.catch(()=>null)}if(!r||!r.ok)r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});if(r.ok)d=await r.json()}catch(e){}
+if(d&&d.extra){const ex=d.extra;delete d.extra;if(!data||data.updated!==d.updated||!data.leagueResults)fetch(ex+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(x=>{if(!x||!data||data.updated!==x.updated)return;Object.assign(data,x.data||{});try{render()}catch(e){}}).catch(()=>{})}
 if(!d){const sd=document.getElementById("seed");if(!sd)throw 0;if(!SEED)SEED=JSON.parse(sd.textContent);d=SEED;STANDALONE=true}
 $("err").style.display="none";CHK.t=Date.now();CHK.ok=true;
 const SS={g(k){try{return sessionStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v);return true}catch(e){return false}}};const after=SS.g("panel-reload");if(after)SS.s("panel-reload",null);
