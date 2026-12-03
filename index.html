@@ -815,7 +815,40 @@ article.m,.dcard,.acctd,.sd,.altcfg,.abd,.hzpk,.ajb{border-radius:var(--r-card)}
 .hero .hzch b{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--lima);opacity:.9}
 .hero .hzch em{font-style:normal;font-weight:700;color:#fff}
 @media (max-width:760px){.hero.hzmin .hzch{display:none}}
+.ex2{container-type:inline-size}
+@container (max-width:620px){.exp{grid-template-columns:repeat(3,minmax(0,1fr))}.exp .sc{grid-column:1/2}.exp .mpx{grid-column:2/-1}}
+@container (max-width:300px){.exp .sc,.exp .mpx{grid-column:1/-1}}
 @media (max-width:360px){.mnav button{font-size:11px;white-space:nowrap}.top .hd button,.top .fresh button{padding-inline:12px;font-size:13px;min-height:38px}.hero h2{font-size:26px}.hero .hzeb{font-size:11px}.hero .hzst{gap:14px}.hero .hzst b{font-size:24px}.exp b{font-size:20px}.mpx b{font-size:22px}.exp>span{padding:7px 8px;font-size:12px}.exp .sc,.exp .mpx{grid-column:1/-1}#sbar .sbt{padding-inline:12px}#sbar input{font-size:13px;padding-inline:10px}}
+.m.mc.dn{opacity:.8}
+.m.mc.dn:hover,.m.mc.dn:focus-within{opacity:1}
+.ex2:not(.exo) .exsrc,.ex2:not(.exo) .pnw{display:none}
+.exsrc{margin:0 0 8px;font-size:12px;color:var(--mute)}
+.pnw{margin:0 0 10px}
+.pnw label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.pnw textarea{width:100%;min-height:60px;resize:vertical;border-radius:var(--r-in,12px);border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:8px 10px}
+.pnw small{color:var(--mute);font-size:12px}
+.ajhc{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;cursor:pointer}
+.ajhc input{width:18px;height:18px;accent-color:var(--acc)}
+#ajd select+select,#ajd #ajfs{margin-top:4px}
+html.hc{--mute:light-dark(#2b2540,#ece7fb);--line:light-dark(#5a5278,#a59bd0)}
+html.hc .exp>span,html.hc article.m,html.hc .ex2{border-width:2px}
+html.hc .src,html.hc small{color:var(--ink)}
+#backb{position:fixed;left:16px;bottom:24px;z-index:31;display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid var(--accln);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer}
+#backb[hidden]{display:none}
+@media (max-width:760px){#backb{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@keyframes xfade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+details.xan>:not(summary),.exq,.ex2.xan .exl,.ex2.xan .exr,.ex2.xan .exlg,.ex2.xan .exsrc,.ex2.xan .pnw{animation:xfade .2s ease-out}
+.band h2.sec{font-size:clamp(24px,2.6vw,30px);line-height:1.1}
+.band .dh,.band .fxd{font-size:16px}
+@media (min-width:1000px){.band{padding-block:clamp(36px,4vw,56px)}article.m+article.m,.day+.day{margin-top:16px}}
+.encw{margin:18px 0 0;padding:16px 18px;border-radius:var(--r-card,14px);border:1px solid var(--accln);background:var(--accbg)}
+.encw[hidden]{display:none}
+.encw p{margin:0 0 10px;font-weight:700}
+.encs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.encs button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.encs button[aria-pressed="true"]{background:var(--acc);color:light-dark(#fff,#1F0D52);border-color:var(--acc)}
+.encw textarea{width:100%;min-height:54px;border-radius:var(--r-in,12px);border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:8px 10px;margin-bottom:8px}
+.encw .ajf{justify-content:flex-start;margin-top:4px}
 </style>
 </head>
 <body>
@@ -1031,7 +1064,7 @@ const hmU=new Date(data.updated).toLocaleTimeString([],{hour:"2-digit",minute:"2
 const sc=m.score&&(done||conf)?esc(m.score):"–";
 const st=done?`Final${m.scoreNote?" · "+esc(m.scoreNote):""}`:conf?`En juego${mn?" · "+mn:""} · ${esc(srcT(m))}`:`Empezó ${esc(hT(m))} · sin marcador todavía`;
 const g=done&&m.pred?gradeChip(m):"";
-return `<article class="m mc${favs.has(m.home)||favs.has(m.away)?" fav":""}${fresh.has(k)?" isnew":""}"><div class="mcr"><span class="mct">${esc(hT(m))}</span><span class="mcn">${team(m.home)}<b class="mcs${done?"":conf?" lv":" wt"}">${sc}</b>${conf?`<i class="mmn">${(()=>{const S=m.stats||{};return S.minute!=null&&S.minute!==""?esc(S.minute)+"′":"~"+Math.round(pjMinute(m,S))+"′"})()}</i>`:""}${team(m.away)}</span><a class="mcst" href="${esc(u)}">${st}</a>${g}<span class="mcc">${esc(m.comp)} ${espnChip(m)}</span></div><details class="det" data-pj="${esc("det|"+k)}"${openPj.has("det|"+k)?" open":""}><summary>Ver estadísticas y pronóstico</summary>${openPj.has("det|"+k)?detFullC(m):`<div class="detlazy" data-detk="${esc(k)}" data-detc="1"></div>`}</details>${chatHtml(m)}</article>`}
+return `<article class="m mc${done?" dn":""}${favs.has(m.home)||favs.has(m.away)?" fav":""}${fresh.has(k)?" isnew":""}"><div class="mcr"><span class="mct">${esc(hT(m))}</span><span class="mcn">${team(m.home)}<b class="mcs${done?"":conf?" lv":" wt"}">${sc}</b>${conf?`<i class="mmn">${(()=>{const S=m.stats||{};return S.minute!=null&&S.minute!==""?esc(S.minute)+"′":"~"+Math.round(pjMinute(m,S))+"′"})()}</i>`:""}${team(m.away)}</span><a class="mcst" href="${esc(u)}">${st}</a>${g}<span class="mcc">${esc(m.comp)} ${espnChip(m)}</span></div><details class="det" data-pj="${esc("det|"+k)}"${openPj.has("det|"+k)?" open":""}><summary>Ver estadísticas y pronóstico</summary>${openPj.has("det|"+k)?detFullC(m):`<div class="detlazy" data-detk="${esc(k)}" data-detc="1"></div>`}</details>${chatHtml(m)}</article>`}
 function team(n){return `<button class="tm${favs.has(n)?" on":""}" type="button" data-fav="${esc(n)}" aria-pressed="${favs.has(n)}" title="Marcar como mi equipo">${tmBadge(n)}${esc(n)}${STAR}</button>`}
 function gapInfo(m){const k=mk(m);if(GAPC.has(k))return GAPC.get(k);let out=null;
 try{if(m.status!=="final"){const R=rating(m);if(R){let lh=R.h,la=R.a;const P=m.projection||{};if(P.home&&P.away&&pjNum(P.home.xg)&&pjNum(P.away.xg)){lh=+P.home.xg;la=+P.away.xg}
@@ -1614,7 +1647,7 @@ return `<div class="ex2"><div class="exh"><span class="exd">${esc(H)} vs ${esc(A
 ${frmRow(m)}<p class="exl">${esc(lect)}</p>
 <div class="lpb${inPlay?"":" pb0"}" title="${inPlay?"Probabilidad ahora":"Probabilidad"}: gana ${esc(H)} ${pc(q.H)} %, empate ${pc(q.D)} %, gana ${esc(A)} ${pc(q.A)} %"><s style="width:${pc(q.H)}%"></s><s style="width:${pc(q.D)}%"></s><s style="width:${pc(q.A)}%"></s></div><div class="exp"><span class="${q.fav==="H"?"on":""}"><b>${pc(q.H)}%</b>${esc(shortN(H))}</span><span class="${q.fav==="D"?"on":""}"><b>${pc(q.D)}%</b>Empate</span><span class="${q.fav==="A"?"on":""}"><b>${pc(q.A)}%</b>${esc(shortN(A))}</span><span class="sc"><b>${q.score[0]}-${q.score[1]}${s2x?` <i>o</i> ${s2x.s[0]}-${s2x.s[1]}`:""}</b>${inPlay?"final probable":P0?"se pronosticó":"marcadores"}</span><span class="mpx${tvOk===true?" ok":tvOk===false?" ko":""}" title="${esc(TVx.l)} ${pc(TVx.p)} %"><b>${pc(TVx.p)}%</b>${esc(TVx.l)}${done||inPlay?(tvOk===true?" ✓":tvOk===false?" ✗":" (previa)"):""}<small class="mpl">mayor probabilidad${QF?` · confianza ${QF.lvl}`:""}</small></span></div>
 ${lgEff(m)}<p class="exr"><b>Riesgo principal:</b> ${esc(risk)}</p>
-<div class="exm"><label>Marcar: <select data-mark="${esc(k)}"><option value=""${!man?" selected":""}>Automático (${auto.toLowerCase()})</option><option value="PENDIENTE"${man==="PENDIENTE"?" selected":""}>Pendiente</option><option value="ACERTADA"${man==="ACERTADA"?" selected":""}>Acertada</option><option value="FALLADA"${man==="FALLADA"?" selected":""}>Fallada</option></select></label>${man?`<span class="src">Marcado por ti (se guarda en este navegador).</span>`:""}</div></div>`}
+${(()=>{const fu=[m.espn||m.stats?"marcadores y estadísticas de ESPN":"",m.lineups&&m.lineups.xi?"alineaciones de "+(m.lineups.xi.src||"FotMob"):"",m.weather?"clima de Open-Meteo":"",(data.standings||{})[m.comp]?"tablas y forma de ESPN y FotMob":""].filter(Boolean);return `<p class="exsrc">Fuentes: ${esc(fu.join(" · ")||"ESPN y FotMob")}. Las probabilidades las calcula xGol+.</p>`})()}<div class="exm"><label>Marcar: <select data-mark="${esc(k)}"><option value=""${!man?" selected":""}>Automático (${auto.toLowerCase()})</option><option value="PENDIENTE"${man==="PENDIENTE"?" selected":""}>Pendiente</option><option value="ACERTADA"${man==="ACERTADA"?" selected":""}>Acertada</option><option value="FALLADA"${man==="FALLADA"?" selected":""}>Fallada</option></select></label>${man?`<span class="src">Marcado por ti (se guarda en este navegador).</span>`:""}</div></div>`}
 function mxTable(m,ph,pa){const ks=PJM.filter(([k])=>pjNum(ph[k])&&pjNum(pa[k]));if(!ks.length)return"";const fm=(v,k)=>pjFmt(v,k);
 return `<table class="mx"><thead><tr><th></th><th>${esc(m.home)}</th><th>${esc(m.away)}</th><th>Total</th></tr></thead><tbody>${ks.map(([k,t])=>`<tr><td>${esc(t)}</td><td>${esc(fm(ph[k],k))}</td><td>${esc(fm(pa[k],k))}</td><td>${k==="possession"?"—":esc(fm(+ph[k]+ +pa[k],k))}</td></tr>`).join("")}</tbody></table>`}
 
@@ -2270,6 +2303,44 @@ let SHDL=(()=>{const m=location.hash.match(/^#p=(.+)$/);return m?decodeURICompon
 function shDeep(){if(!SHDL||!data)return;const k=SHDL;if(!(data.matches||[]).some(x=>mk(x)===k)){SHDL=null;return}SHDL=null;setTimeout(()=>{const b=document.createElement("button");b.hidden=true;b.dataset.goto=k;document.body.appendChild(b);b.click();b.remove()},300)}
 addEventListener("hashchange",()=>{const m=location.hash.match(/^#p=(.+)$/);if(m){SHDL=decodeURIComponent(m[1]);shDeep()}});
 {const R2=render;render=function(){const r=R2.apply(this,arguments);try{shDeep()}catch(e){}return r}}
+/* paquete 7: animación suave solo cuando la persona abre algo */
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.tagName==="DETAILS"&&d.open){d.classList.add("xan");setTimeout(()=>d.classList.remove("xan"),400)}},true);
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest(".exmore");if(!t)return;const x=t.closest(".ex2");x.classList.add("xan");setTimeout(()=>x.classList.remove("xan"),400)},true);
+
+/* paquete 7: lectura (tamaño de letra y alto contraste) */
+function rdApply(){const z=parseFloat(store.get("panel-letra","1"))||1;document.body.style.zoom=z===1?"":String(z);document.documentElement.classList.toggle("hc",!!store.get("panel-hc",false))}
+try{rdApply()}catch(e){}
+
+/* paquete 7: calibración — cuántas veces se cumplió cuando el panel dio un porcentaje parecido */
+function calTxt(s){try{const p=parseInt((s.querySelector("b")||{}).textContent,10)/100;if(!(p>0))return"";const B=qStats().bins.find(b=>p>=b.lo&&p<b.hi);if(!B||B.n<8)return"";
+ return " <br><b>Historial:</b> cuando el panel dio entre "+Math.round(B.lo*100)+" y "+Math.min(100,Math.round(B.hi*100))+" %, se cumplió "+B.h+" de "+B.n+" veces ("+Math.round(B.h/B.n*100)+" %)."}catch(e){return""}}
+
+/* paquete 7: notas personales en cada partido */
+const PN=store.get("panel-notas",{})||{};let pnT=0;
+function pnAdd(){document.querySelectorAll("#fx .ex2").forEach(ex=>{if(ex.querySelector(".pnw"))return;const a=ex.closest("article[data-k]");if(!a)return;const k=a.dataset.k,w=document.createElement("div");w.className="pnw";
+  const id="pn"+Math.random().toString(36).slice(2,8);w.innerHTML='<label for="'+id+'">Mi nota</label><textarea id="'+id+'" maxlength="500" placeholder="Algo que quieras recordar de este partido (solo lo ves vos, en este navegador)"></textarea><small></small>';
+  const t=w.querySelector("textarea");t.value=PN[k]||"";t.addEventListener("input",()=>{clearTimeout(pnT);pnT=setTimeout(()=>{const v=t.value.trim();if(v)PN[k]=v;else delete PN[k];store.set("panel-notas",PN);w.querySelector("small").textContent="Guardada."},400)});
+  const m=ex.querySelector(".exm");if(m)m.before(w);else ex.appendChild(w)})}
+{const fx=$("fx");if(fx&&"MutationObserver" in window){let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;setTimeout(()=>{pend=0;try{pnAdd()}catch(e){}},50)}).observe(fx,{childList:true,subtree:true})}try{pnAdd()}catch(e){}}
+
+/* paquete 7: volver a donde estabas después de abrir un partido destacado */
+{const b=document.createElement("button");b.id="backb";b.type="button";b.hidden=true;b.innerHTML='<span aria-hidden="true">←</span> Volver a donde estabas';document.body.appendChild(b);let y=0,tm=0;
+ b.onclick=()=>{scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});b.hidden=true};
+ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-goto],#heropk");if(!t)return;y=scrollY;b.hidden=false;clearTimeout(tm);tm=setTimeout(()=>{b.hidden=true},20000)},true)}
+
+/* paquete 7: deslizar con el dedo para cambiar de día */
+{const fx=$("fx");let x0=0,y0=0,ok=false;if(fx){fx.addEventListener("touchstart",e=>{const t=e.touches[0];ok=!e.target.closest(".fxt,.vwt,table,.mx,.dgrid,.shr,.chq,textarea,input,select,.frr,[class*=scroll]");x0=t.clientX;y0=t.clientY},{passive:true});
+ fx.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*2)return;const cs=[...document.querySelectorAll("#days .chip")];const i=cs.findIndex(c=>c.getAttribute("aria-pressed")==="true");const j=i+(dx<0?1:-1);if(i<0||j<0||j>=cs.length)return;
+  cs[j].click();try{shToast(cs[j].textContent.replace(/\s*\d+$/,"").trim());anEv("deslizar: día")}catch(x){}},{passive:true})}}
+
+/* paquete 7: encuesta corta (desde la tercera visita, una sola vez) */
+{const vis=store.get("panel-visitas",0)||0,fx=$("fx");if(fx&&vis>=3&&!store.get("panel-encuesta",null)){const w=document.createElement("section");w.className="encw";w.setAttribute("aria-label","Encuesta corta");
+ w.innerHTML='<p>¿Qué tan útil te resulta xGol+?</p><div class="encs" role="group" aria-label="Puntaje del 1 al 5">'+[1,2,3,4,5].map(n=>'<button type="button" data-enc="'+n+'" aria-pressed="false" aria-label="'+n+' de 5">'+n+'</button>').join("")+'</div><textarea maxlength="400" placeholder="¿Qué mejorarías? (opcional)"></textarea><div class="ajf"><button type="button" class="ajok" data-encok disabled>Enviar</button><button type="button" data-encx>Ahora no</button></div><p class="am" style="font-weight:400;margin:6px 0 0"></p>';
+ const host=fx.closest("section")||fx.parentElement;host.appendChild(w);let val=0;
+ w.addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.enc){val=+t.dataset.enc;w.querySelectorAll("[data-enc]").forEach(b=>b.setAttribute("aria-pressed",String(b===t)));w.querySelector("[data-encok]").disabled=false;return}
+  if(t.hasAttribute("data-encx")){store.set("panel-encuesta","no");w.hidden=true;return}
+  if(t.hasAttribute("data-encok")&&val){t.disabled=true;const c=w.querySelector("textarea").value.trim(),msg=w.querySelector(".am");try{await sbReq("/rest/v1/consultas",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({tipo:"sugerencia",mensaje:"Encuesta de satisfacción: "+val+"/5"+(c?" · "+c:""),responder_a:null})},false);store.set("panel-encuesta","ok");try{anEv("encuesta: "+val)}catch(x){}w.innerHTML='<p>¡Gracias! Tu opinión nos ayuda a mejorar xGol+.</p>';setTimeout(()=>{w.hidden=true},5000)}catch(x){msg.textContent="No se pudo enviar. Probá de nuevo en un rato.";t.disabled=false}}})}}
+
 /* paquete 6: quitar filtros desde una pantalla vacía */
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-clrf]");if(!t)return;ui.day="Todos";ui.comp="Todas";ui.q="";ui.fav=false;ui.gap=false;const q=$("q");if(q)q.value="";store.set("panel-ui",ui);try{render()}catch(x){}});
 
@@ -2338,12 +2409,12 @@ document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.targ
 function ajComps(){const c={};[...(data&&data.matches||[]),...(data&&data.results||[])].forEach(x=>{if(x.comp)c[x.comp]=(c[x.comp]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])}
 function ajOpen(){let d=$("ajd");if(!d){d=document.createElement("dialog");d.id="ajd";d.className="acctd";document.body.appendChild(d)}
  const cs=ajComps(),dev=tzDev(),zs=[...TZL];if(!zs.some(z=>z[0]===dev))zs.push([dev,tzName(dev)+" (este dispositivo)"]);if(!zs.some(z=>z[0]===TZ))zs.push([TZ,tzName(TZ)]);
- d.innerHTML='<h3>Mis ligas y horario</h3><p class="am">Se guarda en este navegador. Tus ligas aparecen primero y con el filtro «★ Mis ligas» ves solo esas.</p><h4>Mis ligas</h4><div class="ajq"><button type="button" data-ajall="1">Marcar todas</button><button type="button" data-ajall="0">Ninguna</button></div><div class="ajl">'+cs.map(c=>'<label><input type="checkbox" value="'+esc(c)+'"'+(myL.has(c)?" checked":"")+'>'+esc(c)+'</label>').join("")+'</div><h4>Zona horaria</h4><select id="ajtz" aria-label="Zona horaria">'+zs.map(([z,n])=>'<option value="'+esc(z)+'"'+(z===TZ?" selected":"")+'>'+esc(n)+(z===dev&&!/dispositivo/.test(n)?" (este dispositivo)":"")+'</option>').join("")+'</select><p class="am">Los partidos se siguen agrupando por el día de Bolivia; si en tu zona cae otro día, la hora dice (+1) o (−1).</p><div class="ajf"><button type="button" data-ajx>Cancelar</button><button type="button" class="ajok" data-ajok>Guardar</button></div>';
+ d.innerHTML='<h3>Mis ligas y horario</h3><p class="am">Se guarda en este navegador. Tus ligas aparecen primero y con el filtro «★ Mis ligas» ves solo esas.</p><h4>Mis ligas</h4><div class="ajq"><button type="button" data-ajall="1">Marcar todas</button><button type="button" data-ajall="0">Ninguna</button></div><div class="ajl">'+cs.map(c=>'<label><input type="checkbox" value="'+esc(c)+'"'+(myL.has(c)?" checked":"")+'>'+esc(c)+'</label>').join("")+'</div><h4>Zona horaria</h4><select id="ajtz" aria-label="Zona horaria">'+zs.map(([z,n])=>'<option value="'+esc(z)+'"'+(z===TZ?" selected":"")+'>'+esc(n)+(z===dev&&!/dispositivo/.test(n)?" (este dispositivo)":"")+'</option>').join("")+'</select><p class="am">Los partidos se siguen agrupando por el día de Bolivia; si en tu zona cae otro día, la hora dice (+1) o (−1).</p><h4>Lectura</h4><select id="ajfs" aria-label="Tamaño de letra">'+[["1","Letra normal"],["1.12","Letra grande"],["1.25","Letra muy grande"]].map(([v,t])=>'<option value="'+v+'"'+(String(store.get("panel-letra","1"))===v?" selected":"")+'>'+t+'</option>').join("")+'</select><label class="ajhc"><input type="checkbox" id="ajhc"'+(store.get("panel-hc",false)?" checked":"")+'> Alto contraste (textos y bordes más marcados)</label><div class="ajf"><button type="button" data-ajx>Cancelar</button><button type="button" class="ajok" data-ajok>Guardar</button></div>';
  if(!d.open)d.showModal()}
 function ajSave(){const d=$("ajd");if(!d)return;const sel=[...d.querySelectorAll(".ajl input:checked")].map(i=>i.value),z=$("ajtz").value;
- myL=new Set(sel);store.set("panel-ligas",sel);if(tzOk(z)){TZ=z;store.set("panel-tz",z)}store.set("panel-aj","ok");
+ myL=new Set(sel);store.set("panel-ligas",sel);{const fz=$("ajfs"),hc=$("ajhc");if(fz){store.set("panel-letra",fz.value);rdApply()}if(hc){store.set("panel-hc",hc.checked);rdApply()}}if(tzOk(z)){TZ=z;store.set("panel-tz",z)}store.set("panel-aj","ok");
  if(myL.size&&(ui.comp==="Todas"||!myL.has(ui.comp)))ui.comp="__mis";if(!myL.size&&ui.comp==="__mis")ui.comp="Todas";store.set("panel-ui",ui);
- d.close();const b=$("ajb");if(b)b.hidden=true;try{anEv("ajustes: "+sel.length+" ligas · "+tzName(TZ))}catch(e){}try{render()}catch(e){}shToast(myL.size?"Listo: "+myL.size+(myL.size===1?" liga":" ligas")+" primero y horarios en hora de "+tzName(TZ)+".":"Listo: horarios en hora de "+tzName(TZ)+".")}
+ d.close();const b=$("ajb");if(b)b.hidden=true;try{anEv("ajustes: "+sel.length+" ligas · "+tzName(TZ))}catch(e){}try{render()}catch(e){}shToast("Listo: ajustes guardados"+(myL.size?" ("+myL.size+(myL.size===1?" liga":" ligas")+" primero)":"")+". Horarios en hora de "+tzName(TZ)+".")}
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-aj],[data-ajok],[data-ajx],[data-ajall],#ajbx");if(!t)return;e.preventDefault();
  if(t.id==="ajbx"){store.set("panel-aj","no");$("ajb").hidden=true;return}if(t.hasAttribute("data-aj")){ajOpen();return}if(t.hasAttribute("data-ajok")){ajSave();return}
  if(t.hasAttribute("data-ajx")){$("ajd").close();return}const on=t.dataset.ajall==="1";$("ajd").querySelectorAll(".ajl input").forEach(i=>i.checked=on)});
@@ -2391,9 +2462,9 @@ function cdTxt(s){const ex=s.closest(".exp"),sp=[...ex.children],i=sp.indexOf(s)
  return "<b>Gana "+esc(lab)+": "+esc(b)+".</b> De cada 100 partidos con estos números, "+esc(lab)+" gana unos "+n+". No es una garantía: con "+n+" %, "+(100-n)+" de cada 100 veces pasa otra cosa."}
 document.addEventListener("click",e=>{const s=e.target&&e.target.closest&&e.target.closest(".ex2 .exp>span");if(!s)return;const ex=s.closest(".exp"),old=ex.nextElementSibling&&ex.nextElementSibling.classList.contains("exq")?ex.nextElementSibling:null;
  if(old&&old.dataset.i===String([...ex.children].indexOf(s))){old.remove();s.setAttribute("aria-expanded","false");return}if(old)old.remove();ex.querySelectorAll('[aria-expanded="true"]').forEach(x=>x.setAttribute("aria-expanded","false"));
- const p=document.createElement("p");p.className="exq";p.dataset.i=String([...ex.children].indexOf(s));p.innerHTML=cdTxt(s);ex.after(p);s.setAttribute("aria-expanded","true");try{anEv("explicación: "+(s.classList.contains("mpx")?"mayor probabilidad":s.classList.contains("sc")?"marcadores":"porcentaje"))}catch(x){}});
+ const p=document.createElement("p");p.className="exq";p.dataset.i=String([...ex.children].indexOf(s));p.innerHTML=cdTxt(s)+(s.classList.contains("mpx")?calTxt(s):"");ex.after(p);s.setAttribute("aria-expanded","true");try{anEv("explicación: "+(s.classList.contains("mpx")?"mayor probabilidad":s.classList.contains("sc")?"marcadores":"porcentaje"))}catch(x){}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches(".ex2 .exp>span")){e.preventDefault();e.target.click()}});
-function cdAdd(){document.querySelectorAll(".ex2 .exp").forEach(ex=>{if(ex.dataset.cd)return;ex.dataset.cd="1";[...ex.children].forEach(s=>{s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-expanded","false");s.title="Tocá para ver qué significa"})});
+function cdAdd(){document.querySelectorAll(".ex2 .exp").forEach(ex=>{if(ex.dataset.cd)return;ex.dataset.cd="1";[...ex.children].forEach(s=>{s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-expanded","false");s.title="Tocá para ver qué significa";{const b=(s.querySelector("b")||{}).textContent||"",l=[...s.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(" ").trim(),mp=s.classList.contains("mpx")?"Mayor probabilidad: ":s.classList.contains("sc")?"Marcadores probables: ":"";s.setAttribute("aria-label",mp+b.replace("%"," por ciento")+" "+l+". Tocá para ver qué significa")}})});
  const f=document.querySelector("#fx .ex2 .exp");if(f&&!document.querySelector(".exhint")){const t=document.createElement("span");t.className="exhint";t.textContent="Tocá cualquier número para ver qué significa.";f.before(t)}}
 {const fx=$("fx");if(fx&&"MutationObserver" in window){let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;setTimeout(()=>{pend=0;try{cdAdd()}catch(e){}},60)}).observe(fx,{childList:true,subtree:true})}try{cdAdd()}catch(e){}}
 
