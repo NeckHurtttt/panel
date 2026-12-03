@@ -1,4 +1,4 @@
-# Panel de fútbol
+# xGol+ · Proyecciones de fútbol
 
 Panel de análisis estadístico y proyecciones deportivas: variable de mayor probabilidad de cada partido, marcadores en vivo, investigación previa, estadísticas esperadas y aprendizajes que mejoran con cada cierre. No es un servicio de apuestas.
 
