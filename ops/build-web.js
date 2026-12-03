@@ -29,7 +29,14 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
  e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})))});
 `);
 // 7) cabeceras para el hosting (Netlify y Cloudflare Pages): datos y service worker siempre frescos; estilos y código, revalidados
-fs.writeFileSync(path.join(out,'_headers'),`/data.json
+fs.writeFileSync(path.join(out,'_headers'),`/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Strict-Transport-Security: max-age=31536000
+/data.json
   Cache-Control: no-cache
 /data-extra.json
   Cache-Control: no-cache

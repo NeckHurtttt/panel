@@ -1,0 +1,36 @@
+name: Respaldo semanal
+
+# Cada lunes guarda una copia de los datos como "release" del repositorio: el historial de pronósticos congelados
+# es la prueba de la efectividad, así que no puede depender de un solo archivo. Se guardan las últimas 12 semanas.
+on:
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  respaldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar la copia
+        run: |
+          node -e 'const d=require("./data.json");require("fs").writeFileSync("historial.json",JSON.stringify({fecha:new Date().toISOString(),history:d.history||[],lessons:d.lessons||[]}))'
+          gzip -9 -c data.json > data.json.gz
+          ls -la historial.json data.json.gz
+
+      - name: Publicar el respaldo y borrar los viejos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="respaldo-$(date -u +%Y-%m-%d)"
+          n=$(node -e 'console.log((require("./data.json").history||[]).length)')
+          gh release create "$tag" historial.json data.json.gz --title "Respaldo $(date -u +%d/%m/%Y)" \
+            --notes "Copia automática: $n partidos con pronóstico congelado. Para restaurar: descomprimir data.json.gz y reemplazar data.json." \
+            --latest=false || echo "Ya existe el respaldo de hoy"
+          gh release list --limit 200 --json tagName -q '.[].tagName' | grep '^respaldo-' | sort -r | tail -n +13 \
+            | xargs -r -n1 gh release delete --cleanup-tag -y
