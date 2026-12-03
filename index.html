@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>if(/[?&]embed=1\b/.test(location.search)){document.documentElement.classList.add("emb");var b=document.createElement("base");b.target="_blank";document.head.appendChild(b)}</script>
+<script>if(/[?&]embed=1\b/.test(location.search)||/\/embed\.html$/.test(location.pathname)){document.documentElement.classList.add("emb");var b=document.createElement("base");b.target="_blank";document.head.appendChild(b)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xGol+ · Proyecciones de fútbol</title>
 <meta name="description" content="Lo más probable de cada partido antes de que empiece: probabilidades, marcadores probables y estadísticas esperadas, con historial público. Gratis.">
@@ -1878,8 +1878,8 @@ function qrMake(text){const bytes=[...new TextEncoder().encode(text)],ECC=[0,10,
 function qrCanvas(text,px){const M=qrMake(text);if(!M)return null;const n=M.length,q=4,c=document.createElement("canvas");c.width=c.height=(n+q*2)*px;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#1F0D52";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])g.fillRect((x+q)*px,(y+q)*px,px,px);c.className="qrc";return c}
 const SITE_U="https://rodrigocamach0.github.io/panel/";
 function shpOpen(){let d=$("shpd");if(!d){d=document.createElement("dialog");d.id="shpd";d.className="acctd";document.body.appendChild(d)}
- const code='<iframe src="'+SITE_U+'?embed=1" width="100%" height="640" style="border:0;border-radius:14px;max-width:560px" title="xGol+ · Proyecciones de fútbol" loading="lazy"></iframe>';
- d.innerHTML='<h3>Compartir e insertar</h3><p class="am">Escaneá el código con la cámara del celular para abrir el panel.</p><div class="qrw"></div><div class="ajq"><button type="button" data-qrdl>Descargar el código QR</button><button type="button" data-cpy="'+esc(SITE_U)+'">Copiar el enlace</button></div><h4>Insertar en tu sitio o blog</h4><p class="am">Pegá este código en tu página: muestra los próximos partidos con sus probabilidades y se actualiza solo.</p><textarea class="emc" readonly rows="4" aria-label="Código para insertar">'+esc(code)+'</textarea><div class="ajq"><button type="button" data-cpy="'+esc(code)+'">Copiar el código</button><a href="'+SITE_U+'?embed=1" target="_blank" rel="noopener">Ver cómo queda</a></div><div class="ajf"><button type="button" class="ajok" data-dlgx="shpd">Cerrar</button></div>';
+ const code='<iframe src="'+SITE_U+'embed.html" width="100%" height="640" style="border:0;border-radius:14px;max-width:560px" title="xGol+ · Proyecciones de fútbol" loading="lazy"></iframe>';
+ d.innerHTML='<h3>Compartir e insertar</h3><p class="am">Escaneá el código con la cámara del celular para abrir el panel.</p><div class="qrw"></div><div class="ajq"><button type="button" data-qrdl>Descargar el código QR</button><button type="button" data-cpy="'+esc(SITE_U)+'">Copiar el enlace</button></div><h4>Insertar en tu sitio o blog</h4><p class="am">Pegá este código en tu página: muestra los próximos partidos con sus probabilidades y se actualiza solo.</p><textarea class="emc" readonly rows="4" aria-label="Código para insertar">'+esc(code)+'</textarea><div class="ajq"><button type="button" data-cpy="'+esc(code)+'">Copiar el código</button><a href="'+SITE_U+'embed.html" target="_blank" rel="noopener">Ver cómo queda</a></div><div class="ajf"><button type="button" class="ajok" data-dlgx="shpd">Cerrar</button></div>';
  const c=qrCanvas(SITE_U,8);if(c){c.setAttribute("role","img");c.setAttribute("aria-label","Código QR que abre "+SITE_U);d.querySelector(".qrw").appendChild(c)}if(!d.open)d.showModal()}
 /* mis equipos con su calendario */
 function meProb(m){try{if(m.pred&&m.pred.H!=null)return m.pred;const L=lambdasOf(m);return L?poisson(L[0],L[1]):null}catch(e){return null}}

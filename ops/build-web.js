@@ -28,6 +28,8 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
  const dn=(u.pathname.match(/(data(?:-extra)?[.]json)$/)||[])[1];if(dn){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(dn,cp));return res}).catch(()=>caches.match(dn)));return}
  e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})))});
 `);
+// 6b) página para insertar el panel en otros sitios: la misma que index.html, con su propia excepción de cabeceras (abajo)
+try{fs.copyFileSync(path.join(out,'index.html'),path.join(out,'embed.html'))}catch(e){console.log('embed.html: '+e.message)}
 // 7) cabeceras para el hosting (Netlify y Cloudflare Pages): datos y service worker siempre frescos; estilos y código, revalidados
 fs.writeFileSync(path.join(out,'_headers'),`/*
   X-Content-Type-Options: nosniff
@@ -36,6 +38,10 @@ fs.writeFileSync(path.join(out,'_headers'),`/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
   Strict-Transport-Security: max-age=31536000
+/embed.html
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; form-action 'self'
 /data.json
   Cache-Control: no-cache
 /data-extra.json
