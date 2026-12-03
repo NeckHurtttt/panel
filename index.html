@@ -694,6 +694,35 @@ body{padding-bottom:64px}
  .fresh .chk{justify-content:flex-start}
  .ftr .wrap{grid-template-columns:1fr}
 }
+.tb{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;letter-spacing:.02em;color:#fff;background:hsl(var(--th) 60% 28%);box-shadow:inset 0 0 0 2px hsl(var(--th) 60% 52%)}
+.shr .wa{background:#128043!important;border-color:#128043!important}.pk2 li.ok i{color:var(--okc)}.pk2 li.ko i{color:var(--koc)}.esp.ok{border-color:var(--okc);color:var(--okc)}
+.lpb.pb0{height:10px;margin:2px 0 10px}
+.exp>span:not(.mpx){white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+.exp>span{cursor:pointer}
+.exp>span:hover{border-color:var(--accln)}
+.exp>span:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.exq{margin:-2px 0 10px;padding:9px 12px;border-radius:10px;background:var(--card);border:1px dashed var(--accln);font-size:13px;line-height:1.45;color:var(--ink)}
+.exq b{color:var(--acc)}
+.exhint{display:block;font-size:11px;color:var(--mute);margin:-4px 0 8px}
+.frz{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:var(--acc);background:var(--accbg);border:1px solid var(--accln);white-space:nowrap;vertical-align:1px}
+.exlg{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.exlg b{color:var(--ink)}
+.mc .mcs.lv{font-size:28px;padding:2px 10px}
+.mmn{font-style:normal;font-weight:700;font-size:13px;color:var(--koc);display:inline-flex;align-items:center;gap:4px;margin:0 4px}
+.mmn::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);animation:mmnp 1.4s ease-in-out infinite}
+@keyframes mmnp{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.mmn::before{animation:none}}
+#sbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:10px;padding:8px max(5vw,12px);background:color-mix(in srgb,var(--pitch2) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(198,255,61,.25);transform:translateY(-110%);transition:transform .2s;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+#sbar.on{transform:none}
+#sbar .sbl{background:none;border:0;padding:0;cursor:pointer;line-height:0}
+#sbar .sbl svg{height:26px;width:auto}
+#sbar input{flex:1;min-width:0;max-width:340px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:8px 14px;font:inherit;font-size:14px}
+#sbar input::placeholder{color:#d8cff5}
+#sbar .sbb{border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+#sbar .sbb.sbt{background:var(--lima);color:#1F0D52;border-color:var(--lima)}
+body.sbon .fxt{top:56px}
+@media (prefers-reduced-motion:reduce){#sbar{transition:none}}
+@media (max-width:560px){#sbar{gap:8px}#sbar .sbb:not(.sbt){display:none}}
 </style>
 </head>
 <body>
@@ -908,8 +937,8 @@ const hmU=new Date(data.updated).toLocaleTimeString([],{hour:"2-digit",minute:"2
 const sc=m.score&&(done||conf)?esc(m.score):"–";
 const st=done?`Final${m.scoreNote?" · "+esc(m.scoreNote):""}`:conf?`En juego${mn?" · "+mn:""} · ${esc(srcT(m))}`:`Empezó ${esc(m.time)} · sin marcador todavía`;
 const g=done&&m.pred?gradeChip(m):"";
-return `<article class="m mc${favs.has(m.home)||favs.has(m.away)?" fav":""}${fresh.has(k)?" isnew":""}"><div class="mcr"><span class="mct">${esc(m.time)}</span><span class="mcn">${team(m.home)}<b class="mcs${done?"":conf?" lv":" wt"}">${sc}</b>${team(m.away)}</span><a class="mcst" href="${esc(u)}">${st}</a>${g}<span class="mcc">${esc(m.comp)} ${espnChip(m)}</span></div><details class="det" data-pj="${esc("det|"+k)}"${openPj.has("det|"+k)?" open":""}><summary>Ver estadísticas y pronóstico</summary>${openPj.has("det|"+k)?detFullC(m):`<div class="detlazy" data-detk="${esc(k)}" data-detc="1"></div>`}</details>${chatHtml(m)}</article>`}
-function team(n){return `<button class="tm${favs.has(n)?" on":""}" type="button" data-fav="${esc(n)}" aria-pressed="${favs.has(n)}" title="Marcar como mi equipo">${esc(n)}${STAR}</button>`}
+return `<article class="m mc${favs.has(m.home)||favs.has(m.away)?" fav":""}${fresh.has(k)?" isnew":""}"><div class="mcr"><span class="mct">${esc(m.time)}</span><span class="mcn">${team(m.home)}<b class="mcs${done?"":conf?" lv":" wt"}">${sc}</b>${conf?`<i class="mmn">${(()=>{const S=m.stats||{};return S.minute!=null&&S.minute!==""?esc(S.minute)+"′":"~"+Math.round(pjMinute(m,S))+"′"})()}</i>`:""}${team(m.away)}</span><a class="mcst" href="${esc(u)}">${st}</a>${g}<span class="mcc">${esc(m.comp)} ${espnChip(m)}</span></div><details class="det" data-pj="${esc("det|"+k)}"${openPj.has("det|"+k)?" open":""}><summary>Ver estadísticas y pronóstico</summary>${openPj.has("det|"+k)?detFullC(m):`<div class="detlazy" data-detk="${esc(k)}" data-detc="1"></div>`}</details>${chatHtml(m)}</article>`}
+function team(n){return `<button class="tm${favs.has(n)?" on":""}" type="button" data-fav="${esc(n)}" aria-pressed="${favs.has(n)}" title="Marcar como mi equipo">${tmBadge(n)}${esc(n)}${STAR}</button>`}
 function gapInfo(m){const k=mk(m);if(GAPC.has(k))return GAPC.get(k);let out=null;
 try{if(m.status!=="final"){const R=rating(m);if(R){let lh=R.h,la=R.a;const P=m.projection||{};if(P.home&&P.away&&pjNum(P.home.xg)&&pjNum(P.away.xg)){lh=+P.home.xg;la=+P.away.xg}
 const W=m.weather;if(W&&pjNum(W.effect)){const f=1+Math.max(-.15,Math.min(.1,+W.effect));lh*=f;la*=f}
@@ -1434,6 +1463,14 @@ ${sug.length&&cards.length?`<h4 class="shh">3 · Qué ajustar antes de que empie
 <p class="src shnote">Modelo del panel: temporada como base y últimos 5 oficiales como termómetro. Los partidos distintos se toman como independientes. Un 80% falla 1 de cada 5 veces.</p>`}
 
 let MARKS=store.get("panel-marks",{});
+/* paquete 2: ayudantes de tarjetas */
+function tmIni(n){const st=/^(fc|cf|cd|sc|ac|ca|sd|ud|afc|club|de|del|la|el|los|las|do|da|des|real|deportivo|atlético|sporting)$/i;const w=String(n||"").replace(/[().]/g," ").split(/\s+/).filter(Boolean),s=w.filter(x=>!st.test(x)),u=s.length?s:w;
+ if(!u.length)return"?";if(u.length===1)return u[0].slice(0,2).toUpperCase();return(u[0][0]+u[1][0]).toUpperCase()}
+function tmHue(n){let x=0;for(const c of String(n||""))x=(x*31+c.charCodeAt(0))>>>0;return x%360}
+function tmBadge(n){return '<i class="tb" aria-hidden="true" style="--th:'+tmHue(n)+'">'+esc(tmIni(n))+'</i>'}
+function shortN(n){n=String(n||"");if(n.length<=15)return n;let s=n.replace(/\s+de Deportes$/i,"").replace(/^(Club|CF|FC|CD|SC|AC|CA|SD|UD|AFC)\s+/i,"").replace(/\s+(Club|CF|FC|SC|AC|AFC|FBC)$/i,"").replace(/^Atlético\s+/i,"Atl. ").replace(/^Deportivo\s+/i,"Dep. ").replace(/^Sporting\s+/i,"Sp. ");return s.length<n.length?s:n}
+function frzT(iso){try{const d=new Date(iso);if(isNaN(d))return"";return d.toLocaleString("es-BO",{timeZone:"America/La_Paz",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).replace(",","")}catch(e){return""}}
+function lgEff(m){try{const C=qStats().byComp[m.comp];if(!C||C.n<8)return"";return '<p class="exlg">En '+esc(m.comp)+' la variable de mayor probabilidad se cumplió <b>'+C.h+' de '+C.n+'</b> veces ('+Math.round(C.h/C.n*100)+' %). Se calculaba '+Math.round(C.p/C.n*100)+' %.</p>'}catch(e){return""}}
 function execSum(m,done,live){
 const L=lambdasOf(m);if(!L)return"";let[lh,la]=L;const R=L[2],sc=pjScore(m),inPlay=live&&!done&&!!sc;let gh=0,ga=0;
 if(inPlay){const mn=pjMinute(m,m.stats),rf=Math.max(0,(93-mn)/90);lh*=rf;la*=rf;gh=sc[0];ga=sc[1]}
@@ -1460,10 +1497,10 @@ const pr=q.fav==="H"?q.H:q.fav==="A"?q.A:q.D;
 const PF=m.pred&&m.pred.lh!=null&&(done||inPlay)?m.pred:null,TSx=((data.teamStats||{})[m.comp])||{},th2=TSx[H],ta2=TSx[A],cmx=PF?(PF.cm!=null?PF.cm:null):(th2&&ta2&&pjNum(th2.cards)&&pjNum(ta2.cards)?cardsCal(m,L[0],L[1],R):null);
 const TVx=PF?tvFrozen(m,PF).top:topVarM(m,L[0],L[1]).top,scF=done?String(m.score||"").split("-").map(Number):null,tvOk=scF&&scF.length===2&&!isNaN(scF[0])&&TVx.ok?TVx.ok(scF[0],scF[1],m.stats):null;
 const QF=(()=>{try{return qConf(m,TVx)}catch(e){return null}})(),q2s=PF?poisson(PF.lh,PF.la):q,s2x=(q2s.alt||[]).find(x=>x.s.join("-")!==q.score.join("-"));
-return `<div class="ex2"><div class="exh"><span class="exd">${esc(H)} vs ${esc(A)} · ${esc(fecha)}</span><span class="gr ${st==="ACERTADA"?"ok":st==="FALLADA"?"ko":"pd"}">${st}</span></div>
+return `<div class="ex2"><div class="exh"><span class="exd">${esc(H)} vs ${esc(A)} · ${esc(fecha)}${m.pred&&m.pred.at&&frzT(m.pred.at)?` <span class="frz" title="El pronóstico quedó guardado antes del partido y no se cambia después: así se califica de forma honesta.">Congelado ${esc(frzT(m.pred.at))}</span>`:""}</span><span class="gr ${st==="ACERTADA"?"ok":st==="FALLADA"?"ko":"pd"}">${st}</span></div>
 <p class="exl">${esc(lect)}</p>
-${inPlay?`<div class="lpb" title="Probabilidad ahora: local, empate, visitante"><s style="width:${pc(q.H)}%"></s><s style="width:${pc(q.D)}%"></s><s style="width:${pc(q.A)}%"></s></div>`:""}<div class="exp"><span class="${q.fav==="H"?"on":""}"><b>${pc(q.H)}%</b>${esc(H)}</span><span class="${q.fav==="D"?"on":""}"><b>${pc(q.D)}%</b>Empate</span><span class="${q.fav==="A"?"on":""}"><b>${pc(q.A)}%</b>${esc(A)}</span><span class="sc"><b>${q.score[0]}-${q.score[1]}${s2x?` <i>o</i> ${s2x.s[0]}-${s2x.s[1]}`:""}</b>${inPlay?"final probable":P0?"se pronosticó":"marcadores"}</span><span class="mpx${tvOk===true?" ok":tvOk===false?" ko":""}" title="${esc(TVx.l)} ${pc(TVx.p)} %"><b>${pc(TVx.p)}%</b>${esc(TVx.l)}${done||inPlay?(tvOk===true?" ✓":tvOk===false?" ✗":" (previa)"):""}<small class="mpl">mayor probabilidad${QF?` · confianza ${QF.lvl}`:""}</small></span></div>
-<p class="exr"><b>Riesgo principal:</b> ${esc(risk)}</p>
+<div class="lpb${inPlay?"":" pb0"}" title="${inPlay?"Probabilidad ahora":"Probabilidad"}: gana ${esc(H)} ${pc(q.H)} %, empate ${pc(q.D)} %, gana ${esc(A)} ${pc(q.A)} %"><s style="width:${pc(q.H)}%"></s><s style="width:${pc(q.D)}%"></s><s style="width:${pc(q.A)}%"></s></div><div class="exp"><span class="${q.fav==="H"?"on":""}"><b>${pc(q.H)}%</b>${esc(shortN(H))}</span><span class="${q.fav==="D"?"on":""}"><b>${pc(q.D)}%</b>Empate</span><span class="${q.fav==="A"?"on":""}"><b>${pc(q.A)}%</b>${esc(shortN(A))}</span><span class="sc"><b>${q.score[0]}-${q.score[1]}${s2x?` <i>o</i> ${s2x.s[0]}-${s2x.s[1]}`:""}</b>${inPlay?"final probable":P0?"se pronosticó":"marcadores"}</span><span class="mpx${tvOk===true?" ok":tvOk===false?" ko":""}" title="${esc(TVx.l)} ${pc(TVx.p)} %"><b>${pc(TVx.p)}%</b>${esc(TVx.l)}${done||inPlay?(tvOk===true?" ✓":tvOk===false?" ✗":" (previa)"):""}<small class="mpl">mayor probabilidad${QF?` · confianza ${QF.lvl}`:""}</small></span></div>
+${lgEff(m)}<p class="exr"><b>Riesgo principal:</b> ${esc(risk)}</p>
 <div class="exm"><label>Marcar: <select data-mark="${esc(k)}"><option value=""${!man?" selected":""}>Automático (${auto.toLowerCase()})</option><option value="PENDIENTE"${man==="PENDIENTE"?" selected":""}>Pendiente</option><option value="ACERTADA"${man==="ACERTADA"?" selected":""}>Acertada</option><option value="FALLADA"${man==="FALLADA"?" selected":""}>Fallada</option></select></label>${man?`<span class="src">Marcado por ti (se guarda en este navegador).</span>`:""}</div></div>`}
 function mxTable(m,ph,pa){const ks=PJM.filter(([k])=>pjNum(ph[k])&&pjNum(pa[k]));if(!ks.length)return"";const fm=(v,k)=>pjFmt(v,k);
 return `<table class="mx"><thead><tr><th></th><th>${esc(m.home)}</th><th>${esc(m.away)}</th><th>Total</th></tr></thead><tbody>${ks.map(([k,t])=>`<tr><td>${esc(t)}</td><td>${esc(fm(ph[k],k))}</td><td>${esc(fm(pa[k],k))}</td><td>${k==="possession"?"—":esc(fm(+ph[k]+ +pa[k],k))}</td></tr>`).join("")}</tbody></table>`}
@@ -2120,6 +2157,31 @@ let SHDL=(()=>{const m=location.hash.match(/^#p=(.+)$/);return m?decodeURICompon
 function shDeep(){if(!SHDL||!data)return;const k=SHDL;if(!(data.matches||[]).some(x=>mk(x)===k)){SHDL=null;return}SHDL=null;setTimeout(()=>{const b=document.createElement("button");b.hidden=true;b.dataset.goto=k;document.body.appendChild(b);b.click();b.remove()},300)}
 addEventListener("hashchange",()=>{const m=location.hash.match(/^#p=(.+)$/);if(m){SHDL=decodeURIComponent(m[1]);shDeep()}});
 {const R2=render;render=function(){const r=R2.apply(this,arguments);try{shDeep()}catch(e){}return r}}
+/* paquete 2: explicación al tocar cada porcentaje */
+function cdTxt(s){const ex=s.closest(".exp"),sp=[...ex.children],i=sp.indexOf(s),b=(s.querySelector("b")||{}).textContent||"",lab=[...s.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim();
+ if(s.classList.contains("sc"))return "<b>Marcadores probables.</b> Son los dos resultados exactos que más se repiten en la simulación del partido. Un marcador exacto casi nunca pasa más de 15 de cada 100 veces: sirven para ver qué tipo de partido se espera (cerrado o abierto), no para darlo por hecho.";
+ if(s.classList.contains("mpx")){const c=(s.querySelector(".mpl")||{}).textContent||"",lv=(c.match(/confianza (\w+)/)||[])[1];return "<b>Mayor probabilidad: "+esc(lab.replace(/[✓✗]|\(previa\)/g,"").trim())+" ("+esc(b)+").</b> De todas las variables que calcula el panel (resultado, doble oportunidad, goles, ambos marcan, tarjetas, córners, tiros), es la que más chances tiene de cumplirse. Las de más de 85 % no se usan porque casi siempre se cumplen."+(lv?" La confianza <b>"+esc(lv)+"</b> mira cuántas veces se cumplió este tipo de variable y esta liga en el historial.":"")}
+ const n=parseInt(b,10);if(i===1)return "<b>Empate: "+esc(b)+".</b> De cada 100 partidos con estos números, unos "+n+" terminan empatados. Sale de los goles esperados de los dos equipos (forma, temporada, localía y bajas).";
+ return "<b>Gana "+esc(lab)+": "+esc(b)+".</b> De cada 100 partidos con estos números, "+esc(lab)+" gana unos "+n+". No es una garantía: con "+n+" %, "+(100-n)+" de cada 100 veces pasa otra cosa."}
+document.addEventListener("click",e=>{const s=e.target&&e.target.closest&&e.target.closest(".ex2 .exp>span");if(!s)return;const ex=s.closest(".exp"),old=ex.nextElementSibling&&ex.nextElementSibling.classList.contains("exq")?ex.nextElementSibling:null;
+ if(old&&old.dataset.i===String([...ex.children].indexOf(s))){old.remove();s.setAttribute("aria-expanded","false");return}if(old)old.remove();ex.querySelectorAll('[aria-expanded="true"]').forEach(x=>x.setAttribute("aria-expanded","false"));
+ const p=document.createElement("p");p.className="exq";p.dataset.i=String([...ex.children].indexOf(s));p.innerHTML=cdTxt(s);ex.after(p);s.setAttribute("aria-expanded","true");try{anEv("explicación: "+(s.classList.contains("mpx")?"mayor probabilidad":s.classList.contains("sc")?"marcadores":"porcentaje"))}catch(x){}});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.matches&&e.target.matches(".ex2 .exp>span")){e.preventDefault();e.target.click()}});
+function cdAdd(){document.querySelectorAll(".ex2 .exp").forEach(ex=>{if(ex.dataset.cd)return;ex.dataset.cd="1";[...ex.children].forEach(s=>{s.tabIndex=0;s.setAttribute("role","button");s.setAttribute("aria-expanded","false");s.title="Tocá para ver qué significa"})});
+ const f=document.querySelector("#fx .ex2 .exp");if(f&&!document.querySelector(".exhint")){const t=document.createElement("span");t.className="exhint";t.textContent="Tocá cualquier número para ver qué significa.";f.before(t)}}
+{const fx=$("fx");if(fx&&"MutationObserver" in window){let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;setTimeout(()=>{pend=0;try{cdAdd()}catch(e){}},60)}).observe(fx,{childList:true,subtree:true})}try{cdAdd()}catch(e){}}
+
+/* paquete 2: barra fija al bajar (logo, búsqueda y hoy) */
+{const top=document.querySelector("header.top"),lg=document.querySelector("header .brand svg");if(top&&"IntersectionObserver" in window){
+ const b=document.createElement("div");b.id="sbar";b.setAttribute("aria-label","Barra rápida");
+ b.innerHTML='<button type="button" class="sbl" title="Volver arriba" aria-label="Volver arriba">'+(lg?lg.outerHTML:"xGol+")+'</button><input type="search" placeholder="Buscar equipo" aria-label="Buscar equipo"><button type="button" class="sbb sbt">Partidos</button><button type="button" class="sbb sbu">Arriba</button>';
+ document.body.appendChild(b);const inp=b.querySelector("input"),q=$("q");
+ inp.addEventListener("input",()=>{if(!q)return;q.value=inp.value;q.dispatchEvent(new Event("input",{bubbles:true}));const f=$("fx");if(f){const y=(f.closest("section")||f).getBoundingClientRect().top+scrollY-60;if(scrollY<y)scrollTo({top:y,behavior:"smooth"})}});
+ if(q)q.addEventListener("input",()=>{if(document.activeElement!==inp)inp.value=q.value});
+ const up=()=>scrollTo({top:0,behavior:"smooth"});b.querySelector(".sbl").onclick=up;b.querySelector(".sbu").onclick=up;
+ b.querySelector(".sbt").onclick=()=>{const f=$("fx");if(f)(f.closest("section")||f).scrollIntoView({behavior:"smooth",block:"start"})};
+ new IntersectionObserver(([en])=>{const on=!en.isIntersecting;b.classList.toggle("on",on);document.body.classList.toggle("sbon",on);if(on&&q)inp.value=q.value}).observe(top)}}
+
 /* instalar la app */
 let INSP=null;const insShow=v=>document.querySelectorAll("[data-inst]").forEach(b=>b.hidden=!v);
 const insIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);const insStd=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
