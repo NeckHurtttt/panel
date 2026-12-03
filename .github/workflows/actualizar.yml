@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -37,11 +38,36 @@ jobs:
           node-version: 22
 
       - name: Actualizar datos
+        id: datos
         run: |
+          set +e
           if [ "${{ github.event.schedule }}" = "30 * * * *" ]; then
-            node ops/run-all.js --rapida || echo "Algún paso falló; se publica lo que quedó bien."
+            node ops/run-all.js --rapida > robot.log 2>&1
           else
-            node ops/run-all.js || echo "Algún paso falló; se publica lo que quedó bien."
+            node ops/run-all.js > robot.log 2>&1
+          fi
+          ok=$?
+          cat robot.log
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          [ $ok -eq 0 ] || echo "Algún paso falló; se publica lo que quedó bien."
+          exit 0
+
+      # Si falla 3 corridas seguidas se abre un issue (GitHub te avisa por correo); cuando vuelve a andar, se cierra solo.
+      - name: Aviso si el robot falla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OK: ${{ steps.datos.outputs.ok }}
+        run: |
+          n=$(node -e 'try{console.log(require("./ops/robot.json").fallos||0)}catch(e){console.log(0)}')
+          if [ "$OK" = "0" ]; then n=0; else n=$((n+1)); fi
+          N=$n node -e 'const fs=require("fs"),f="ops/robot.json",n=+process.env.N;let o={};try{o=JSON.parse(fs.readFileSync(f,"utf8"))}catch(e){}if(o.fallos!==n){fs.writeFileSync(f,JSON.stringify({fallos:n},null,1)+"\n")}'
+          t="El robot de datos está fallando"
+          abierto=$(gh issue list --state open --search "\"$t\" in:title" --json number -q '.[0].number' 2>/dev/null)
+          if [ "$n" -ge 3 ] && [ -z "$abierto" ]; then
+            { echo "Falló $n corridas seguidas. Pasos con error en la última:"; echo; echo '```'; grep "FALLÓ\|inválido" robot.log; echo '```'; echo; echo "Corrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > aviso.md
+            gh issue create --title "$t" --body-file aviso.md || true
+          elif [ "$n" = "0" ] && [ -n "$abierto" ]; then
+            gh issue close "$abierto" --comment "Volvió a andar bien." || true
           fi
 
       - name: Probar los cálculos
@@ -51,7 +77,7 @@ jobs:
         run: |
           git config user.name "panel-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json ops/robot.json
           git commit -m "Datos actualizados $(date -u +'%Y-%m-%d %H:%M') UTC" || echo "Sin cambios en los datos"
           git push
 

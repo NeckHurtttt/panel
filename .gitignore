@@ -1,3 +1,7 @@
 web/
 panel-web.zip
 node_modules/
+robot.log
+aviso.md
+historial.json
+data.json.gz
