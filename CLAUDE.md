@@ -1,0 +1,32 @@
+# xGol+ · notas para Claude
+
+Panel de proyecciones de fútbol. Una sola página (`index.html`), datos en `data.json`, scripts de Node sin dependencias en `ops/`, robot en GitHub Actions. Producto que se va a **vender**.
+
+## Ahorrar tokens (obligatorio)
+
+- **Nunca leer `index.html` entero** (≈400 KB). Primero `MAPA.md` → ir a la línea con `Read` + `offset`/`limit`, o `grep -n "function nombre(" index.html`. Las líneas son largas: limitar con `cut -c1-400`.
+- **Nunca leer `data.json`** (≈700 KB, bloqueado en `.claude/settings.json`). Consultarlo con node, p. ej. `node -e 'const d=require("./data.json");console.log(d.matches.length)'`.
+- No abrir `web/` (es generado) ni `ops/static/img/`.
+- Historial sin el bot: `git log --oneline --invert-grep --grep="Datos actualizados" -15`.
+- Si se agregan o mueven funciones: `node ops/mapa.js` para regenerar `MAPA.md`.
+- Respuestas cortas; no repetir código que no cambió.
+
+## Reglas
+
+- `data.json` lo escribe el robot: no editarlo a mano. Antes de hacer push: `git pull --rebase` (el bot sube cada hora).
+- Después de cada cambio: `node ops/test.js` y `node ops/build-web.js`. Una función de cálculo nueva lleva su prueba en `ops/test.js`.
+- Scripts de `ops/`: sin dependencias, primera línea `// qué hace` + `// Uso: ...`; si fallan, que no rompan `data.json` (ver `run-all.js`).
+- Marca: colores y logo en `ops/brand.js`. Debe verse bien en teléfono. Textos en español con voseo, como el resto.
+- Nunca presentarlo como servicio de apuestas ni prometer aciertos. Cifras de efectividad solo desde `node ops/efectividad.js`.
+
+## Para la venta (pendiente, decide Rodrigo)
+
+- Fuentes: FotMob y ESPN se leen de páginas públicas, sin licencia comercial → pasar a una API con licencia (API-Football, Sportmonks…). No sumar más scraping.
+- Claude: el chat y la lectura de capturas usan `window.claude`, que solo existe dentro de claude.ai. Fuera de ahí → Edge Function de Supabase con la clave de la API de Claude **del lado del servidor**, nunca en el navegador.
+- Hosting: GitHub Pages no admite uso comercial → Cloudflare Pages / Netlify (`web/` ya trae `_headers`).
+- Repo público sin licencia: hacerlo privado o elegir licencia antes de cobrar.
+- Supabase: `ops/supabase.sql` (cuentas y visitas) → `supabase-2.sql` → `supabase-3.sql`. La clave en `index.html` es la pública (publishable); la `service_role` jamás va al repo.
+
+## Skills del repo
+
+`/actualizar-panel` · `/nueva-fuente` · `/revisar-panel` · `/efectividad`

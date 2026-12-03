@@ -1,0 +1,301 @@
+# Mapa del panel
+
+Generado por `node ops/mapa.js`. No editar a mano.
+
+## index.html
+
+### Bloques
+
+- 20: inicio de estilos (<style>)
+- 756: fin de estilos
+- 777: <script>
+- 777: </script>
+- 872: <script>
+- 2554: </script>
+
+### Funciones (línea: nombres)
+
+- 904: snap
+- 907: diff
+- 911: summary
+- 919: upcoming
+- 921: filters
+- 931: board
+- 941: sinceBox
+- 947: fixtures
+- 965: rowC
+- 972: team
+- 973: gapInfo
+- 984: gapLine
+- 990: ctx
+- 996: row
+- 1006: h2hList
+- 1011: h2hRecent
+- 1012: h2hAdj
+- 1013: h2hHtml
+- 1020: lessonFx
+- 1050: buildForm
+- 1058: last3
+- 1059: cabbr
+- 1060: form3
+- 1070: trends
+- 1077: rating
+- 1103: poisson
+- 1110: pjNum
+- 1111: pjFmt
+- 1112: pjRow
+- 1113: pjMinute
+- 1114: pjScore
+- 1116: lvRows
+- 1117: preStat
+- 1119: htForecast
+- 1140: liveBox
+- 1153: relDay
+- 1156: nCdf
+- 1159: statSum
+- 1161: tvTest
+- 1163: topVar
+- 1179: topVarL
+- 1184: cardsCtx
+- 1188: tvExt
+- 1191: topVarM
+- 1192: tvBuild
+- 1194: tvFrozen
+- 1195: gradeStats
+- 1197: fichaHtml
+- 1247: baseStats
+- 1251: statCal
+- 1262: cardsCal
+- 1263: proj
+- 1337: luState
+- 1340: xiTeam
+- 1347: xiImpact
+- 1355: lineup
+- 1364: picksOf
+- 1372: predScores
+- 1373: grade
+- 1378: histList
+- 1383: histStats
+- 1385: profLine
+- 1386: gradeChip
+- 1387: picksHtml
+- 1388: reviewHtml
+- 1389: hist
+- 1399: findMatch
+- 1402: lambdasOf
+- 1404: condProb
+- 1413: shotUI
+- 1420: shotRead
+- 1430: shotRows
+- 1442: shotCalc
+- 1498: tmIni
+- 1500: tmHue
+- 1501: tmBadge
+- 1502: shortN
+- 1503: frzT
+- 1504: lgEff
+- 1507: tzOk
+- 1508: tzDev
+- 1510: tzName
+- 1511: tzShort
+- 1513: hT
+- 1517: compOk
+- 1518: lgOrder
+- 1519: execSum
+- 1550: mxTable
+- 1553: log
+- 1557: news
+- 1564: results
+- 1572: chkUI
+- 1573: freshness
+- 1587: netWhy
+- 1592: espnFetch
+- 1607: applyEspn
+- 1620: altApi
+- 1630: altStatus
+- 1631: altFetch
+- 1645: altUI
+- 1648: srcT
+- 1649: espnChip
+- 1653: espnHead
+- 1662: autoPred
+- 1666: autoReview
+- 1674: autoStep
+- 1687: lessonWeights
+- 1689: computeLW
+- 1691: lessonPerf
+- 1696: teamsOf
+- 1697: mapTeam
+- 1698: autoAdd
+- 1699: espnDiscover
+- 1710: espnStats
+- 1716: applyStats
+- 1717: discUI
+- 1719: autoCycle
+- 1725: rsEv
+- 1729: rsFindId
+- 1731: rsLoad
+- 1741: rsPaint
+- 1745: rsTeam
+- 1746: rsAvg
+- 1748: seasonG
+- 1749: venueSplit
+- 1751: tableCtx
+- 1754: rsLambdas
+- 1755: research
+- 1756: rsBody
+- 1820: chatSave
+- 1824: chTeam
+- 1828: chModel
+- 1840: chTail
+- 1841: chOutcome
+- 1844: chNorm
+- 1848: chParse
+- 1870: chStats
+- 1872: chCur
+- 1873: chCount
+- 1884: chGoals
+- 1890: chResult
+- 1901: chWhy
+- 1910: chAnswer
+- 1947: chatLog
+- 1948: chatHtml
+- 1950: chatAsk
+- 1952: chatPaint
+- 1963: lgLessonF
+- 1965: lgMatchF
+- 1976: lessonGuide
+- 1981: lgDirTxt
+- 1985: guideHtml
+- 1987: guideTxt
+- 1995: alContrib
+- 2003: alAcc
+- 2009: learnStep
+- 2013: shOk
+- 2019: shPush
+- 2021: shPull
+- 2023: autoLessons
+- 2036: autoLessonFx
+- 2039: autoCloseLesson
+- 2051: qStats
+- 2058: qConf
+- 2060: tvWhy
+- 2066: tvQualHtml
+- 2070: qRender
+- 2083: alMigrate2
+- 2084: alAddPat
+- 2088: uiTheme
+- 2089: uiFlags
+- 2090: uiAfter
+- 2103: bkExport
+- 2107: bkImport
+- 2109: uiInit
+- 2118: sbReq
+- 2122: anOff
+- 2123: anEv
+- 2124: anSend
+- 2125: anInit
+- 2137: ntShow
+- 2138: ntCheck
+- 2148: ntToggle
+- 2151: heroUp
+- 2166: shToast
+- 2167: shInfo
+- 2170: shText
+- 2174: shLogo
+- 2176: shWrap
+- 2177: shImage
+- 2189: shDo
+- 2196: shAdd
+- 2202: shDeep
+- 2206: ajComps
+- 2207: ajOpen
+- 2211: ajSave
+- 2225: tourEnd
+- 2226: tourShow
+- 2231: tourStart
+- 2239: t5Image
+- 2247: t5Share
+- 2255: cdTxt
+- 2264: cdAdd
+- 2290: sbSave
+- 2291: sbUser
+- 2292: sbFromHash
+- 2295: sbFresh
+- 2296: sbPack
+- 2297: sbHash
+- 2298: sbApply
+- 2299: sbMergeFavs
+- 2300: sbReload
+- 2301: sbPush
+- 2302: sbSync
+- 2309: sbLogin
+- 2310: sbLogout
+- 2311: sbAgo
+- 2312: sbUI
+- 2322: ctD
+- 2326: ctUI
+- 2337: ctSend
+- 2346: ctOpen
+- 2377: chSug
+- 2379: chExtra
+- 2397: altModel
+- 2408: dcProbs
+- 2410: shadowEval
+- 2414: altitudeEval
+- 2416: lessonsUI
+- 2420: lessonsFilter
+- 2423: eqTeams
+- 2424: eqNext
+- 2425: eqVar
+- 2426: eqRec
+- 2427: eqTeamCard
+- 2431: eqRender
+- 2441: dayAnswer
+- 2455: b2Init
+- 2464: shadowRender
+- 2470: tvPhiCalc
+- 2476: altExtra
+- 2488: detFull
+- 2489: detFullC
+- 2491: render
+- 2492: tick
+- 2494: setSince
+- 2496: markSeen
+- 2499: toast
+- 2502: load
+
+## data.json (no leerlo entero: usar node o jq)
+
+- `updated`: string
+- `note`: string
+- `changes`: lista · campos: time, text
+- `news`: lista · campos: time, kind, comp, team, title, body, src, url
+- `matches`: lista · campos: date, time, comp, home, away, status, info, url, absences, trends, src, srcUrl, h2h, pred, lineups, stats, score, review
+- `leagueResults`: lista · campos: comp, round, date, home, away, score
+- `results`: lista · campos: date, comp, home, away, score
+- `teamStats`: objeto (ej.: src, srcUrl, updated, Premier League, LaLiga)
+- `standings`: objeto (ej.: src, srcUrl, updated, LaLiga, Premier League)
+- `history`: lista · campos: date, time, comp, home, away, score, pred, review, stats
+- `lessons`: lista · campos: date, tag, text, match
+- `teamForm`: objeto (ej.: Inter, Genoa, Real Madrid, Alavés, Arsenal)
+
+## ops/
+
+- `brand.js`: Marca xGol+: logo en letras dibujado con trazos geométricos (no depende de ninguna tipografía).
+- `build-web.js`: Arma la versión web del panel en la carpeta web/: archivos separados (página, estilos, código y datos), instalable en el teléfono (PWA) y con caché para conexio
+- `efectividad.js`: Resume la efectividad de los pronósticos congelados (data.json → history): ganador 1X2, ambos marcan y más de 2,5 goles, por liga.
+- `fotmobmap.js`: Enlaza cada partido con su página pública de FotMob (para árbitro, alineaciones, bajas y forma) y compara marcadores finales entre fuentes.
+- `lineups.js`: Panel de fútbol: carga los XI de FotMob (titulares, banco, bajas y jugadores clave) en m.lineups.xi
+- `livestats.js`: Panel de fútbol: estadísticas en vivo y del primer tiempo desde FotMob (m.stats, m.stats.ht, marcador y estado)
+- `make-icons.js`: Genera icon.svg, icon-192.png e icon-512.png de la marca xGol+ (violeta con "xG+" en blanco y lima) en web/, sin dependencias.
+- `mapa.js`: Genera MAPA.md: en qué línea de index.html está cada función y cada bloque, y la forma de data.json.
+- `referee.js`: Panel de fútbol: árbitro designado y su perfil (partidos, amarillas, rojas, faltas y penales) desde la página pública del partido en FotMob.
+- `refresh.js`: Actualiza data.json desde ESPN (público): cierra partidos pasados con marcador y estadísticas, marca en juego, agrega partidos de los próximos días y actualiza 
+- `run-all.js`: Corre la actualización completa en orden, en una carpeta de trabajo temporal (los scripts esperan data.json e index.html a su lado),
+- `snapshot.js`: Panel de fútbol: congela el pronóstico antes del inicio y archiva los partidos terminados en "history".
+- `standings.js`: Tablas de posiciones desde la página pública de cada liga en FotMob (JSON __NEXT_DATA__ del HTML; no usa la /api/ interna)
+- `teamform.js`: Panel de fútbol: últimos partidos oficiales de cada equipo en TODAS las competiciones (liga, copas, torneos internacionales)
+- `teamstats.js`: Promedios por partido de cada equipo (tiros, al arco, córners, faltas, tarjetas, posesión) desde la API pública de ESPN, para todas las ligas con ESPN.
+- `test.js`: Pruebas automáticas de los cálculos del panel. Uso: node ops/test.js (desde la carpeta del panel)
+- `weather.js`: Clima en el estadio para los partidos de las próximas 48 h: ciudad desde ESPN y pronóstico horario de Open-Meteo (gratis, sin clave).
