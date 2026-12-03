@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./data.json)",
+      "Read(./web/**)",
+      "Read(./node_modules/**)",
+      "Read(./ops/static/img/**)"
+    ],
+    "allow": [
+      "Bash(node ops/test.js)",
+      "Bash(node ops/build-web.js)",
+      "Bash(node ops/mapa.js)",
+      "Bash(node ops/efectividad.js:*)",
+      "Bash(node ops/run-all.js:*)",
+      "Bash(git log:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)"
+    ]
+  }
+}

@@ -87,6 +87,15 @@ ops/
 
 Las cuentas, los aprendizajes compartidos y el formulario «Escribinos» usan Supabase. Para montarlo en tu propio proyecto, pega cada `ops/supabase*.sql` en **SQL Editor → New query → Run** (se pueden correr más de una vez) y cambia `SB.url` y `SB.key` en `index.html`.
 
+## 🤖 Trabajar con Claude Code
+
+El repo trae lo necesario para seguirlo con Claude gastando pocos tokens:
+
+- [`CLAUDE.md`](CLAUDE.md): reglas del proyecto y pendientes para la venta.
+- [`MAPA.md`](MAPA.md): en qué línea está cada función de `index.html` (regenerar con `node ops/mapa.js`).
+- `.claude/settings.json`: no deja leer `data.json` ni `web/` enteros.
+- Skills: `/actualizar-panel`, `/nueva-fuente`, `/revisar-panel` y `/efectividad` (`node ops/efectividad.js`).
+
 ## 📬 Contacto
 
 ¿Una idea o un error? Usa el formulario **Escribinos** del panel o abre un [issue](https://github.com/RodrigoCamach0/panel/issues).
